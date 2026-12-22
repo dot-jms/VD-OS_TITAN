@@ -82,13 +82,37 @@ input[type=file]{display:none}
 .btn.burn:not(:disabled){background:linear-gradient(180deg,#dd4a40,#a92a22);color:#fff;border-color:#7d1d17;box-shadow:0 3px 0 #6b1913}
 .terminal{flex:1;min-height:60px;overflow-y:auto;white-space:normal;overflow-wrap:anywhere;background:var(--glass);color:var(--dim);border-radius:8px;padding:10px;font:12px/1.5 'JetBrains Mono',monospace}
 
-@media (max-width:860px),(max-height:620px){
+@media (max-width:700px){
   body{height:auto;min-height:100dvh;overflow:auto}
   .dashboard{grid-template-columns:minmax(0,1fr)}
   .deck-container{flex:none;height:min(92vw,520px)}
   .terminal{flex:none;height:160px}
   .toolbar{grid-template-columns:repeat(4,1fr)}
   .toolbar .polish{grid-column:1/-1;margin:0}
+}
+/* short windows: tighten everything so nothing scrolls */
+@media (min-width:701px){
+  .dashboard{grid-template-columns:minmax(0,1fr) clamp(300px,34vw,400px);grid-template-rows:minmax(0,1fr)}
+  .toolbar{grid-template-columns:repeat(4,1fr) 1.6fr}
+  .terminal{min-height:0}
+}
+@media (min-width:701px) and (max-height:620px){
+  body{padding:6px 10px 8px;gap:5px}
+  h1{font-size:15px}
+  .unit{gap:6px}
+  .btn{padding:5px 4px;font-size:14px}
+  .display{padding:5px 10px;border-width:3px}
+  .hud-grid{gap:1px 10px}
+  .hud-val{font-size:15px;line-height:1.15}
+  .hud-lbl{font-size:11px;line-height:1.1}
+  .wave-container{height:24px;margin-top:3px}
+  .load{gap:5px}
+  .label-input{padding:3px 8px}
+  .file-drop{padding:5px 8px}
+}
+@media (min-width:701px) and (max-height:420px){
+  header{display:none}
+  .wave-container{display:none}
 }
 @media (prefers-reduced-motion:reduce){.progress-fill{transition:none}}
 </style>
