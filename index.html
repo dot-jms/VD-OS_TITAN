@@ -173,7 +173,8 @@ input[type=file]{display:none}
         const MAX_VIDEO_BYTES = 40 * 1000 * 1000; // what fits on the platter with safe spacing
         const VIDEO_READ_AHEAD_SEC = 3;           // small buffer, so what you do to the disc shows up quickly
         const VIDEO_READ_SPEED = 4;               // 4x the video's own data rate
-        const MEDIABUNNY_URL = "https://cdn.jsdelivr.net/npm/mediabunny@1.66.7/dist/bundles/mediabunny.min.mjs";
+        const MEDIABUNNY_URL = "mediabunny.min.js"; // version 1.66.7, kept next to this page so burning works offline
+        const MEDIABUNNY_CDN = "https://cdn.jsdelivr.net/npm/mediabunny@1.66.7/dist/bundles/mediabunny.min.cjs"; // if this page was saved on its own
         const BLOCK_HEADER_SIZE = 2; 
         const TOTAL_BLOCK_SIZE = BLOCK_HEADER_SIZE + BLOCK_PAYLOAD_SIZE;
         const CORE_HEADER_SIZE = 12;   // MAGIC(6) + size(4) + spacing(2)
@@ -920,13 +921,25 @@ input[type=file]{display:none}
             sys.busy = false;
         }
 
+        function loadMediabunny() {
+            const load = (src) => new Promise((resolve, reject) => {
+                const s = document.createElement('script');
+                s.src = src;
+                s.onload = () => resolve(window.Mediabunny);
+                s.onerror = () => { s.remove(); reject(new Error("Couldn't load the video encoder.")); };
+                document.head.appendChild(s);
+            });
+            if (window.Mediabunny) return Promise.resolve(window.Mediabunny);
+            return load(MEDIABUNNY_URL).catch(() => load(MEDIABUNNY_CDN));
+        }
+
         // === VIDEO DISC: BURN ===
         // Re-encodes any video the browser can decode into a fragmented MP4 small
         // enough for the platter. Fragmented = playable from the first few KB.
         async function encodeVideo(file) {
             if (!window.VideoEncoder) throw new Error("This browser can't encode video. Use a current Chrome or Edge.");
             log("SOURCE IDENTIFIED AS VIDEO. LOADING ENCODER...", "var(--cyan)", true);
-            const MB = await import(MEDIABUNNY_URL);
+            const MB = await loadMediabunny();
             const input = new MB.Input({ source: new MB.BlobSource(file), formats: MB.ALL_FORMATS });
             const track = await input.getPrimaryVideoTrack();
             if (!track) throw new Error("No video track found.");
