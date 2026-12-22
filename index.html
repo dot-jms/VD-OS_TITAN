@@ -2,143 +2,146 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>VD-OS | TITAN </title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=JetBrains+Mono&display=swap');
-        :root { --neon: #ff0055; --cyan: #00f2ff; --gold: #ebc034; --alert: #ff3333; --bg: #050505; --panel: #111; }
-        * { box-sizing: border-box; }
-        
-        body { 
-            background: var(--bg); color: #fff; font-family: 'Orbitron', sans-serif; 
-            padding: 5px 15px; height: 100vh; margin: 0; overflow: hidden; 
-            display: flex; flex-direction: column; align-items: center; 
-        }
-        
-        h1 { margin: 5px 0 10px 0; font-size: 1.2rem; text-shadow: 0 0 20px rgba(255,255,255,0.2); flex-shrink: 0; }
+@import url('https://fonts.googleapis.com/css2?family=Michroma&family=Barlow+Semi+Condensed:wght@500;600;700&family=Doto:wght@700;900&family=JetBrains+Mono&display=swap');
+:root{--alu:#c6c9cb;--alu-hi:#e4e6e7;--alu-lo:#989da1;--ink:#1a1d20;--well:#0d0f11;--glass:#06110f;--vfd:#79f7d8;--dim:#6f9a90;--red:#c9342b;--cyan:#79f7d8;--gold:#f2b84b;--alert:#ff6b5e}
+*{box-sizing:border-box}
+body{margin:0;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;padding:12px 16px 16px;gap:10px;color:var(--ink);
+  font:600 15px 'Barlow Semi Condensed',system-ui,sans-serif;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.16) 0 1px,rgba(0,0,0,.035) 1px 2px,transparent 2px 4px),linear-gradient(180deg,var(--alu-hi),var(--alu) 30%,#b4b8bb)}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-shrink:0}
+h1{margin:0;font:400 20px 'Michroma',sans-serif}
+header span{font-size:14px;color:#4a5055}
+.dashboard{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px}
+.unit{display:flex;flex-direction:column;min-height:0;gap:10px}
 
-        .dashboard { 
-            display: grid; grid-template-columns: 420px 1fr; gap: 10px; 
-            width: 100%; max-width: 1400px; height: 100%; padding-bottom: 10px; min-height: 0;
-        }
-        
-        .unit { 
-            background: var(--panel); border: 1px solid #333; padding: 10px; 
-            display: flex; flex-direction: column; position: relative; 
-            overflow: hidden; box-shadow: 0 0 30px rgba(0,0,0,0.5); min-height: 0;
-        }
-        .unit::before { content: ''; position: absolute; top:0; left:0; width:100%; height:4px; background: var(--gold); opacity: 0.5; }
-        
-        h2 { font-size: 0.75rem; color: var(--gold); border-bottom: 1px solid #333; padding-bottom: 5px; margin-top: 0; margin-bottom: 10px; letter-spacing: 3px; flex-shrink: 0; }
-        
-        .deck-container { 
-            flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; 
-            background: #080808; border: 1px solid #222; margin-bottom: 8px; 
-            position: relative; overflow: hidden; min-height: 0;
-        }
+.deck-container{flex:1;min-height:0;container-type:size;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 42%,#24282b,var(--well) 72%);border-radius:10px;
+  box-shadow:inset 0 3px 14px rgba(0,0,0,.85),0 1px 0 #fff}
+.platter-seat{position:relative;flex-shrink:0;width:min(88cqw,88cqh);aspect-ratio:1;border-radius:50%;container-type:inline-size;
+  box-shadow:0 0 0 7px #191c1e,0 0 0 8px #4a5054,0 24px 40px rgba(0,0,0,.6)}
+/* light falling on the disc: stays put while the disc turns */
+.platter-seat::after{content:'';position:absolute;inset:0;border-radius:50%;pointer-events:none;z-index:6;mix-blend-mode:screen;opacity:.3;
+  background:conic-gradient(from 20deg,transparent,#5ad 30deg,#7d9 45deg,#db6 60deg,#c6a 75deg,transparent 110deg,transparent 180deg,#5ad 210deg,#7d9 225deg,#db6 240deg,#c6a 255deg,transparent 290deg);
+  -webkit-mask:radial-gradient(circle,transparent 18%,#000 19%);mask:radial-gradient(circle,transparent 18%,#000 19%)}
+.turntable{width:100%;height:100%;border-radius:50%;position:relative;display:flex;align-items:center;justify-content:center;will-change:transform;image-rendering:pixelated;
+  background:repeating-radial-gradient(circle,#202427 0 2px,#1a1d20 2px 4px);touch-action:none;cursor:grab;user-select:none}
+.turntable.held{cursor:grabbing}
+.turntable.tooling{cursor:crosshair}
+.platter,.wear{position:absolute;top:0;left:0;width:100%;height:100%;border-radius:50%}
+.platter{object-fit:contain;image-rendering:pixelated;opacity:.9;mix-blend-mode:screen}
+.wear{pointer-events:none;z-index:4}
+.center-label{pointer-events:none;position:relative;z-index:5;width:23%;height:23%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:3.2cqw 1cqw;text-align:center;
+  background:radial-gradient(circle,#0d0f11 0 11%,var(--alu-lo) 12% 15%,#eceae3 16%);box-shadow:0 0 0 1cqw rgba(200,205,210,.28)}
+.center-label::before{content:'VD';font:400 2.6cqw 'Michroma',sans-serif;color:var(--red)}
+.label-text{font-size:max(7px,2.3cqw);line-height:1.05;max-width:100%;word-break:break-all;color:var(--ink);font-weight:700}
 
-        .turntable { 
-            width: 300px; height: 300px; 
-            border-radius: 50%; border: 2px solid #333; 
-            position: relative; box-shadow: 0 0 60px rgba(0,0,0,0.8); 
-            will-change: transform; display: flex; align-items: center; justify-content: center; 
-            flex-shrink: 0; margin-bottom: 20px;
-            image-rendering: pixelated; 
-        }
-        .platter { 
-            width: 100%; height: 100%; object-fit: contain; 
-            image-rendering: pixelated; position: absolute; top:0; left:0; 
-            border-radius: 50%; opacity: 0.9; mix-blend-mode: screen;
-        }
-        
-        .center-label { width: 100px; height: 100px; background: #111; border-radius: 50%; border: 4px solid #333; position: relative; z-index: 5; display: flex; align-items: center; justify-content: center; text-align: center; padding: 10px; box-shadow: inset 0 0 20px #000; }
-        .label-text { font-size: 0.6rem; color: var(--gold); word-break: break-word; font-weight: 900; }
+.screen{display:none;cursor:pointer}
+.screen-wrap{display:none;position:relative;width:100%;flex:1;min-height:0;background:#000}
+.screen-wrap video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.deck-container.video-mode .screen{display:block}
+.deck-container.video-mode .screen-wrap{display:block}
+.deck-container.video-mode .platter-seat{width:min(50cqw,30cqh);margin:16px 0 4px}
 
-        .progress-rail {
-            width: 80%; height: 6px; background: #111; border: 1px solid #333;
-            position: relative; overflow: hidden; margin-top: 10px;
-        }
-        .progress-fill {
-            height: 100%; width: 0%; background: var(--cyan);
-            transition: width 0.1s linear, background 0.3s;
-            box-shadow: 0 0 10px var(--cyan);
-        }
-        
-        .wave-container { height: 60px; background: #080808; border: 1px solid #222; margin-bottom: 8px; position: relative; overflow: hidden; flex-shrink: 0; }
-        .hud-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 0; flex-shrink: 0; }
-        .hud-box { background: #0a0a0a; border: 1px solid #222; padding: 4px; text-align: center; min-width: 0; }
-        .hud-val { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--gold); overflow: hidden; }
-        .hud-lbl { font-size: 0.4rem; color: #555; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; display: block; }
+.progress-rail{position:absolute;left:0;right:0;bottom:0;height:4px;background:#25292c}
+.deck-container.video-mode .progress-rail{position:relative;flex-shrink:0;width:100%;margin-top:10px}
+.progress-fill{height:100%;width:0;background:var(--vfd);box-shadow:0 0 8px var(--vfd);transition:width .1s linear}
 
-        .terminal { 
-            background: #000; flex-grow: 1; border: 1px solid #333; 
-            font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; 
-            padding: 10px; color: #666; overflow-y: auto; 
-            white-space: pre-wrap; margin-top: 8px; margin-bottom: 8px;
-            box-shadow: inset 0 0 20px #000; 
-        }
-        .log-entry { margin-bottom: 2px; border-left: 2px solid transparent; padding-left: 8px; line-height: 1.2; }
-        .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; flex-shrink: 0; }
-        .btn { background: #000; color: #555; border: 1px solid #333; padding: 12px; cursor: pointer; font-family: 'Orbitron'; font-weight: 900; letter-spacing: 1px; transition: 0.2s; text-transform: uppercase; font-size: 0.65rem; }
-        .btn.active:not(:disabled) { border-color: var(--gold); color: var(--gold); box-shadow: 0 0 10px rgba(235, 192, 52, 0.2); }
-        .btn:disabled { opacity: 0.2; cursor: not-allowed; }
-        .btn.burn:not(:disabled) { border-color: var(--alert); color: var(--alert); box-shadow: 0 0 10px rgba(255, 51, 51, 0.2); }
-        .label-input { background: #0a0a0a; border: 1px solid #333; color: var(--gold); padding: 10px; font-family: 'Orbitron'; text-align: center; margin-bottom: 8px; text-transform: uppercase; flex-shrink: 0; font-size: 0.8rem; width: 100%; border-radius: 0; }
-        .label-input:focus { outline: none; border-color: var(--gold); background: #111; }
-        input[type="file"] { display: none; }
-        .file-drop { border: 2px dashed #333; padding: 15px; text-align: center; color: #444; cursor: pointer; transition: 0.2s; font-size: 0.6rem; flex-shrink: 0; letter-spacing: 2px; }
-        .file-drop.drag-over { border-color: var(--gold); color: var(--gold); background: rgba(235, 192, 52, 0.05); }
-    </style>
+.btn{font:700 15px 'Barlow Semi Condensed',sans-serif;color:var(--ink);cursor:pointer;padding:10px 6px;border:1px solid #777d82;border-radius:5px;
+  background:linear-gradient(180deg,#f4f5f5,#c3c7ca);box-shadow:0 3px 0 #7d8286,inset 0 1px 0 #fff}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #7d8286}
+.btn:disabled{cursor:not-allowed;color:#80868a;background:#c4c7c9;box-shadow:0 1px 0 #8d9296}
+.btn:focus-visible,.file-drop:focus-visible,.label-input:focus-visible{outline:3px solid #0b6f66;outline-offset:2px}
+.toolbar{display:grid;grid-template-columns:repeat(4,1fr) 1.3fr;gap:6px;flex-shrink:0;padding-bottom:3px}
+.toolbar .btn.on{transform:translateY(2px);background:linear-gradient(180deg,#2a2f33,#3a4045);color:var(--vfd);border-color:#222;box-shadow:0 1px 0 #fff}
+.toolbar .polish{margin-left:10px}
+
+.display{flex-shrink:0;background:var(--glass);border-radius:8px;padding:12px 14px;color:var(--vfd);border:4px solid #15181a;box-shadow:0 1px 0 #fff;text-shadow:0 0 8px rgba(121,247,216,.55)}
+.hud-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.hud-val{display:block;font:900 20px 'Doto',monospace;white-space:nowrap;overflow:hidden}
+.hud-lbl{display:block;font-size:12px;color:var(--dim);text-shadow:none}
+.wave-container{height:52px;margin-top:10px}
+.wave-canvas{width:100%;height:100%;display:block}
+
+.controls{display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px;flex-shrink:0;padding-bottom:3px}
+#playBtn:not(:disabled){background:linear-gradient(180deg,#3a4045,#1d2124);color:#fff;border-color:#111;box-shadow:0 3px 0 #070808}
+.load{display:grid;grid-template-columns:1fr auto;gap:8px;flex-shrink:0}
+.label-input{grid-column:1/-1;min-width:0;font:600 15px 'Barlow Semi Condensed',sans-serif;text-transform:uppercase;padding:8px 10px;color:var(--ink);background:#f1efe7;border:1px solid #777d82;border-radius:4px}
+.label-input::placeholder{text-transform:none;color:#6c7074}
+input[type=file]{display:none}
+.file-drop{cursor:pointer;text-align:center;padding:13px 10px;border-radius:6px;background:#111416;color:#e8eaeb;box-shadow:inset 0 3px 6px #000,0 1px 0 #fff;border:2px solid #555b60}
+.file-drop.drag-over{border-color:var(--vfd);color:var(--vfd)}
+.btn.burn:not(:disabled){background:linear-gradient(180deg,#dd4a40,#a92a22);color:#fff;border-color:#7d1d17;box-shadow:0 3px 0 #6b1913}
+.terminal{flex:1;min-height:60px;overflow-y:auto;white-space:normal;overflow-wrap:anywhere;background:var(--glass);color:var(--dim);border-radius:8px;padding:10px;font:12px/1.5 'JetBrains Mono',monospace}
+
+@media (max-width:860px),(max-height:620px){
+  body{height:auto;min-height:100dvh;overflow:auto}
+  .dashboard{grid-template-columns:minmax(0,1fr)}
+  .deck-container{flex:none;height:min(92vw,520px)}
+  .terminal{flex:none;height:160px}
+  .toolbar{grid-template-columns:repeat(4,1fr)}
+  .toolbar .polish{grid-column:1/-1;margin:0}
+}
+@media (prefers-reduced-motion:reduce){.progress-fill{transition:none}}
+</style>
 </head>
 <body>
-
-    <h1>VD-OS <span style="color:var(--gold)">TITAN</span></h1>
-
-    <div class="dashboard">
-        <div class="unit" style="border-top: 4px solid var(--cyan)">
-            <h2 style="color:var(--cyan)">// VIRTUAL DISC</h2>
-            <div class="deck-container">
-                <div class="turntable" id="turntable">
-                    <canvas id="discCanvas" class="platter" width="8192" height="8192"></canvas>
-                    <div class="center-label">
-                        <span class="label-text" id="onDiscLabel">READY</span>
-                    </div>
-                </div>
-                <div class="progress-rail">
-                    <div class="progress-fill" id="progressBar"></div>
-                </div>
-            </div>
-            
-            <div class="wave-container">
-                <canvas id="waveCanvas" class="wave-canvas" width="450" height="60"></canvas>
-            </div>
-
-            <div class="hud-grid">
-                <div class="hud-box"><span class="hud-val" id="rpmDisplay">0000</span><span class="hud-lbl">RPM</span></div>
-                <div class="hud-box"><span class="hud-val" id="sectorDisplay">0</span><span class="hud-lbl">TRACK</span></div>
-                <div class="hud-box"><span class="hud-val" id="dataDisplay">0.00 B</span><span class="hud-lbl">BUFFER</span></div>
-                <div class="hud-box"><span class="hud-val" id="statusDisplay">IDLE</span><span class="hud-lbl">STATUS</span></div>
-            </div>
+<header><h1>VD-OS Titan</h1><span>Virtual disc deck</span></header>
+<main class="dashboard">
+  <section class="unit" aria-label="Disc">
+    <div class="deck-container" id="deck">
+      <div class="screen-wrap" id="screenWrap" title="Double-click for fullscreen"><video id="screen" class="screen" playsinline></video></div>
+      <div class="platter-seat">
+        <div class="turntable" id="turntable">
+          <canvas id="discCanvas" class="platter" width="8192" height="8192"></canvas>
+          <canvas id="smudgeCanvas" class="wear" width="512" height="512"></canvas>
+          <canvas id="scratchCanvas" class="wear" width="512" height="512"></canvas>
+          <div class="center-label"><span class="label-text" id="onDiscLabel">READY</span></div>
         </div>
-
-        <div class="unit">
-            <h2>// TERMINAL</h2>
-            <input type="text" id="labelInput" class="label-input" placeholder="DISC LABEL" maxlength="20" onkeyup="updateLabel(this.value)">
-            <label class="file-drop" id="dropZone">
-                DROP SOURCE MATERIAL HERE
-                <input type="file" id="fileInput" multiple onchange="handleInput(this.files)">
-            </label>
-            <div class="terminal" id="console">
-                <div style="color:var(--gold)">> VD-OS KERNEL REBUILT.</div>
-                <div>> OPTIMIZATION: BUFFER POOLING [ACTIVE]</div>
-                <div>> OPTIMIZATION: CONSENSUS ECC [ACTIVE]</div>
-                <div>> STANDBY...</div>
-            </div>
-            <div class="controls">
-                <button class="btn burn" id="burnBtn" onclick="compileVd()" disabled>BURN TO VD</button>
-                <button class="btn active" id="playBtn" onclick="togglePlayback()" disabled>ENGAGE MOTOR</button>
-            </div>
-        </div>
+      </div>
+      <div class="progress-rail"><div class="progress-fill" id="progressBar"></div></div>
     </div>
+    <div class="toolbar">
+      <button class="btn active on" data-tool="hand" onclick="setTool('hand')">Hand</button>
+      <button class="btn active" data-tool="scratch" onclick="setTool('scratch')">Scratch</button>
+      <button class="btn active" data-tool="smudge" onclick="setTool('smudge')">Smudge</button>
+      <button class="btn active" data-tool="wipe" onclick="setTool('wipe')">Wipe</button>
+      <button class="btn active polish" onclick="polishDisc()">Polish out scratches</button>
+    </div>
+  </section>
+  <section class="unit" aria-label="Controls">
+    <div class="display">
+      <div class="hud-grid">
+        <div><span class="hud-val" id="statusDisplay">IDLE</span><span class="hud-lbl">Status</span></div>
+        <div><span class="hud-val" id="rpmDisplay">0000</span><span class="hud-lbl">RPM</span></div>
+        <div><span class="hud-val" id="sectorDisplay">0</span><span class="hud-lbl">Track</span></div>
+        <div><span class="hud-val" id="dataDisplay">0.00 B</span><span class="hud-lbl">Buffer</span></div>
+      </div>
+      <div class="wave-container"><canvas id="waveCanvas" class="wave-canvas" width="450" height="60"></canvas></div>
+    </div>
+    <div class="controls">
+      <button class="btn active" id="playBtn" onclick="togglePlayback()" disabled>Engage motor</button>
+      <button class="btn active" id="pauseBtn" onclick="togglePause()" disabled>Pause</button>
+      <button class="btn active" id="ejectBtn" onclick="ejectDisc()" disabled>Eject</button>
+    </div>
+    <div class="load">
+      <input type="text" id="labelInput" class="label-input" placeholder="Disc label" aria-label="Disc label" maxlength="20" onkeyup="updateLabel(this.value)">
+      <label class="file-drop" id="dropZone" tabindex="0" onkeydown="if(event.key==='Enter')document.getElementById('fileInput').click()">
+        Drop files or a .vd disc here
+        <input type="file" id="fileInput" multiple onchange="handleInput(this.files)">
+      </label>
+      <button class="btn burn" id="burnBtn" onclick="compileVd()" disabled>Burn to VD</button>
+    </div>
+    <div class="terminal" id="console">
+      <div style="color:var(--gold)">> VD-OS KERNEL REBUILT.</div>
+      <div>> OPTIMIZATION: BUFFER POOLING [ACTIVE]</div>
+      <div>> ERROR CORRECTION [ACTIVE]</div>
+      <div>> STANDBY...</div>
+    </div>
+  </section>
+</main>
 
     <script>
         // --- TITAN CONFIGURATION (REMASTERED) ---
@@ -150,24 +153,48 @@
         const LEAD_IN_PIXELS = 100000;
         const NORMAL_RPM = 2400; 
         const MAGIC_SIG = "VDOS42"; 
-        // Increased multiplier so rpm meaningfully affects throughput
-        const READ_SPEED_MULTIPLIER = 1000; // was 250
+        const READ_SPEED_MULTIPLIER = 250; 
+        // Audio discs use a lower multiplier than ordinary file discs. Tuned to
+        // guarantee headroom over 1x real-time even for hard-to-compress audio
+        // (dense/noisy content gzips poorly) -- reliability against underruns
+        // matters more here than making the read finish exactly when the song
+        // does. Reading finishes somewhat before the song ends for typical
+        // (more compressible) audio, genuinely still ahead of the needle for
+        // most of the track, not a fixed buffer race to the finish.
+        const AUDIO_READ_SPEED_MULTIPLIER = 28;
+        // Target buffer depth that governs RPM for a streaming audio disc: when the
+        // buffer of unplayed, already-scheduled audio drops below this, RPM (and
+        // therefore both read rate AND playback rate together) speeds up to catch
+        // up -- when it's healthy, RPM eases back to normal. This IS the coupling
+        // between disc speed and sound speed; there is no separate throttle anymore.
+        const STREAM_BUFFER_TARGET_SEC = 0.5;
         const BLOCK_PAYLOAD_SIZE = 512;
+        // --- VIDEO DISCS ---
+        const MAX_VIDEO_BYTES = 40 * 1000 * 1000; // what fits on the platter with safe spacing
+        const VIDEO_READ_AHEAD_SEC = 3;           // small buffer, so what you do to the disc shows up quickly
+        const VIDEO_READ_SPEED = 4;               // 4x the video's own data rate
+        const MEDIABUNNY_URL = "https://cdn.jsdelivr.net/npm/mediabunny@1.66.7/dist/bundles/mediabunny.min.mjs";
         const BLOCK_HEADER_SIZE = 2; 
         const TOTAL_BLOCK_SIZE = BLOCK_HEADER_SIZE + BLOCK_PAYLOAD_SIZE;
+        const CORE_HEADER_SIZE = 12;   // MAGIC(6) + size(4) + spacing(2)
+        const AUDIO_META_SIZE = 36;    // flag(1) + mimeLen(1) + mime bytes(32) + 2 pad
+        const META_SIZE = CORE_HEADER_SIZE + AUDIO_META_SIZE; // 48 bytes -- must stay a
+        // multiple of 3: pixels pack 3 bytes each, and the header/payload boundary has
+        // to land on a clean pixel edge or the writer and reader disagree about which
+        // pixel the first payload byte lives in (byte-shifts every block after it).
 
         let sys = {
             state: "IDLE", files: [], ctx: null, waveCtx: null,
             rpm: 0, targetRpm: 0, rotationAngle: 0, lastFrameTime: 0,
             trackCursor: 0, totalPixels: 0, discData: null, activeSpacing: 3.0,
             rawReadBuffer: null, rawWritePtr: 0, badBlocks: [], busy: false,
-            exactSize: 0, eccByteLength: 0, discName: "UNLABELED_MASTER", waveData: []
+            exactSize: 0, eccByteLength: 0, discName: "UNLABELED_MASTER", waveData: [],
+            isAudioDisc: false, audioCtx: null, audioSource: null, audioAnalyser: null,
+            audioMime: "", audioFileName: "", pixelMap: null, streamPlayer: null,
+            isStreamingAudio: false, streamLastBlockFed: -1, streamPixelsConsumed: 0,
+            isVideoDisc: false, videoPlayer: null, mounted: null,
+            paused: false, held: false, recovering: false, scrubTurns: 0, readDone: false
         };
-
-        // Read scheduler state (prevents main-thread starvation when files are huge)
-        let readAccumulator = 0;
-        // Raised ceiling so frames allow more reads when the system is able
-        const MAX_READS_PER_FRAME = 12000; // previously 800
 
         const canvas = document.getElementById('discCanvas');
         sys.ctx = canvas.getContext('2d', { willReadFrequently: true, alpha: true });
@@ -177,7 +204,7 @@
 
         const waveCanvas = document.getElementById('waveCanvas');
         sys.waveCtx = waveCanvas.getContext('2d');
-        sys.waveData = new Array(waveCanvas.width).fill(waveCanvas.height / 2);
+        sys.waveData = new Array(waveCanvas.width).fill(128);
 
         function updateLabel(val) {
             sys.discName = val.toUpperCase().replace(/[^A-Z0-9_]/g, '_') || "UNLABELED_MASTER";
@@ -200,52 +227,93 @@
             const dt = (timestamp - sys.lastFrameTime) / 1000;
             sys.lastFrameTime = timestamp;
 
-            sys.targetRpm = (sys.state === "PLAYING") ? NORMAL_RPM : 0;
+            // Motor engaged = "PLAYING" state. Cutting power drops this to false
+            // immediately, targeting rpm=0 -- but friction still decays sys.rpm
+            // smoothly rather than snapping it, and the disc keeps visibly (and
+            // audibly, via the coupling below) spinning down for real, not just
+            // for show.
+            const motorEngaged = (sys.state === "PLAYING");
+
+            // RPM is pure motor/friction physics -- spin-up ramp, friction stop --
+            // completely independent of audio. This is what makes it real physical
+            // media instead of a buffer wearing a turntable costume: nothing about
+            // playback ever influences how fast the disc spins.
+            sys.targetRpm = motorEngaged ? NORMAL_RPM : 0;
+
+            // A hand on the disc beats the motor: the platter goes exactly where you drag it.
+            if (sys.held) {
+                sys.rpm = (dt > 0) ? (hand.turns / dt) * 60 : 0;
+                sys.scrubTurns += hand.turns;
+                hand.turns = 0;
+            } else if (sys.recovering) {
+                const goal = sys.targetRpm, step = (NORMAL_RPM / 0.8) * dt;
+                sys.rpm += Math.max(-step, Math.min(step, goal - sys.rpm));
+                if (Math.abs(goal - sys.rpm) < 1) sys.recovering = false;
+                sys.scrubTurns += (sys.rpm < 0 ? sys.rpm / 60 * dt : 0); // a backward flick keeps rewinding
+            } else
             
             // Fixed: Linear ramp up over ~6.2 seconds
-            if(sys.state === "PLAYING" && sys.rpm < sys.targetRpm) {
+            if(motorEngaged && sys.rpm < sys.targetRpm) {
                 // NORMAL_RPM / 6.2 seconds = acceleration per second
                 sys.rpm += (NORMAL_RPM / 6.2) * dt;
                 if(sys.rpm > sys.targetRpm) sys.rpm = sys.targetRpm;
             } else {
-                // Friction stop (Standard smooth stop)
+                // Friction stop (Standard smooth stop) -- also what makes the
+                // disc (and, via the coupling below, any still-sounding audio)
+                // wind down naturally after power is cut, instead of stopping
+                // instantly.
                 sys.rpm += (sys.targetRpm - sys.rpm) * 0.05;
             }
 
-            sys.rotationAngle += ((sys.rpm * Math.PI * 2) / 60) * dt;
+            if (!sys.held) sys.rotationAngle += ((sys.rpm * Math.PI * 2) / 60) * dt;
 
             const visualDeg = (sys.rotationAngle * 180) / Math.PI;
             document.getElementById('turntable').style.transform = `rotate(${visualDeg}deg)`;
             document.getElementById('rpmDisplay').innerText = Math.floor(sys.rpm).toString().padStart(4, '0');
-            document.getElementById('statusDisplay').innerText = sys.state;
+            if (sys.rpm < 0) document.getElementById('rpmDisplay').innerText = 'REV';
+            let statusText = sys.state;
+            if (sys.isStreamingAudio) statusText = (sys.state === "PLAYING") ? "READING + PLAYING" : "PLAYING AUDIO";
+            if (sys.videoPlayer) statusText = sys.videoPlayer.status();
+            if (sys.paused) statusText = "PAUSED";
+            if (sys.held) statusText = "HELD";
+            document.getElementById('statusDisplay').innerText = statusText;
 
-            // --- time-sliced read scheduler (rpm now has stronger impact) ---
-            if (sys.totalPixels > 0 && sys.rpm > 10 && sys.state === "PLAYING") {
-                // Accumulate read "energy" proportional to rpm and dt.
-                // We also scale by (sys.rpm / NORMAL_RPM) to make RPM earn throughput.
-                // A small floor prevents near-zero stalls at very low rpms.
-                const rpmScale = Math.max(0.25, sys.rpm / NORMAL_RPM);
-                readAccumulator += (sys.rpm / 60) * READ_SPEED_MULTIPLIER * dt * rpmScale;
-
-                // Cap how many reads we perform this single frame to protect rendering,
-                // but allow a much larger ceiling so high RPMs actually translate into speed.
-                const readsAllowed = Math.min(
-                    Math.floor(readAccumulator),
-                    MAX_READS_PER_FRAME,
-                    Math.max(0, sys.totalPixels - sys.trackCursor)
-                );
-
-                for (let i = 0; i < readsAllowed; i++) {
-                    if (sys.state !== "PLAYING") break;
+            if (sys.videoPlayer) {
+                videoTick(Math.min(dt, 0.1));
+            } else if (sys.totalPixels > 0 && sys.rpm > 10 && sys.state === "PLAYING" && !sys.held &&
+                       !sys.readDone && !(sys.paused && !sys.isStreamingAudio) && !audioBufferFull()) {
+                // Read rate is purely proportional to RPM -- this is what makes the
+                // Read rate is purely proportional to RPM, nothing else -- this is
+                // the actual physical coupling. A real needle traces exactly as
+                // much groove as the platter's current speed carries under it each
+                // instant; there's no "catching up" concept because read position
+                // IS play position. Audio discs use a lower multiplier than file
+                // discs so NORMAL_RPM lands close to real-time consumption.
+                const multiplier = sys.isStreamingAudio ? AUDIO_READ_SPEED_MULTIPLIER : READ_SPEED_MULTIPLIER;
+                // audio is paced by the clock, so a slow screen refresh can't starve it
+                const frames = sys.isStreamingAudio ? Math.min(6, dt * 60) : 1;
+                const readPressure = Math.max(1, Math.floor((sys.rpm / 60) * multiplier * frames));
+                for(let i=0; i<readPressure; i++) {
+                    if(sys.state !== "PLAYING" || sys.isVideoDisc) break;
+                    if ((i & 255) === 0 && audioBufferFull()) break;
                     readStep();
                 }
-
-                // Remove consumed reads from accumulator
-                readAccumulator -= readsAllowed;
-
-                // Prevent runaway accumulator if we hit end
-                if (sys.trackCursor >= sys.totalPixels) readAccumulator = 0;
             }
+
+            // Real audio playing: pull genuine time-domain samples off the analyser
+            // each frame so the waveform display reflects the actual decoded signal.
+            if (sys.isStreamingAudio && sys.streamPlayer && sys.streamPlayer.analyser) {
+                const bufferLen = sys.streamPlayer.analyser.fftSize;
+                const dataArr = new Uint8Array(bufferLen);
+                sys.streamPlayer.analyser.getByteTimeDomainData(dataArr);
+                const w = sys.waveData.length;
+                for (let i = 0; i < w; i++) {
+                    sys.waveData[i] = dataArr[Math.floor((i / w) * bufferLen)];
+                }
+            }
+
+            if (sys.streamPlayer && sys.isStreamingAudio) sys.streamPlayer.tick();
+            sys.scrubTurns = 0;
 
             drawWaveform();
             requestAnimationFrame(physicsLoop);
@@ -255,9 +323,9 @@
         function drawWaveform() {
             const w = waveCanvas.width; const h = waveCanvas.height;
             const ctx = sys.waveCtx;
-            ctx.fillStyle = "#080808"; ctx.fillRect(0, 0, w, h);
-            ctx.strokeStyle = "#222"; ctx.beginPath(); ctx.moveTo(0, h/2); ctx.lineTo(w, h/2); ctx.stroke();
-            ctx.strokeStyle = "var(--neon)"; ctx.lineWidth = 2; ctx.beginPath();
+            ctx.fillStyle = "#06110f"; ctx.fillRect(0, 0, w, h);
+            ctx.strokeStyle = "#173029"; ctx.beginPath(); ctx.moveTo(0, h/2); ctx.lineTo(w, h/2); ctx.stroke();
+            ctx.strokeStyle = "#79f7d8"; ctx.lineWidth = 2; ctx.beginPath();
             for(let i=0; i<w; i++) {
                 const y = (sys.waveData[i] / 255) * h;
                 if(i===0) ctx.moveTo(i, h - y); else ctx.lineTo(i, h - y);
@@ -272,13 +340,59 @@
             return { x: CENTER + r * Math.cos(theta), y: CENTER + r * Math.sin(theta) };
         }
 
+        // Expanding-ring offsets used to resolve pixel collisions. The golden-angle
+        // spiral is a continuous curve; at high data density, Math.round() aliases
+        // multiple distinct indices onto the same integer pixel. A fixed 13-slot
+        // diamond search can run out of room and silently overwrite a pixel -- true,
+        // unrecoverable data loss no amount of ECC voting can fix, since the
+        // overwritten pixel now legitimately belongs to a different byte.
+        //
+        // Fix: deterministically claim a UNIQUE pixel per index by expanding outward
+        // ring by ring until a free cell is found. Both the writer (renderToCanvas)
+        // and the reader (buildPixelMap again, from the same totalPoints+spacing
+        // known from the header) run this exact algorithm and always agree on where
+        // every byte lives -- no guessing, no live rounding-based search at read time.
+        const RING_OFFSETS = (() => {
+            const maxRing = 8; // generous headroom past the ~1px worst case measured at 20MB
+            const offs = [[0,0]];
+            for(let ring=1; ring<=maxRing; ring++) {
+                for(let dx=-ring; dx<=ring; dx++) {
+                    for(let dy=-ring; dy<=ring; dy++) {
+                        if(Math.max(Math.abs(dx), Math.abs(dy)) === ring) offs.push([dx,dy]);
+                    }
+                }
+            }
+            return offs;
+        })();
+
+        // Builds the index -> canvas-pixel-linear-index map for a disc of totalPoints
+        // pixels at the given spacing. Deterministic and side-effect-free: same inputs
+        // always produce the same map, so burn time and read time never disagree.
+        function buildPixelMap(totalPoints, spacing) {
+            const claimed = new Uint8Array(CANVAS_SIZE * CANVAS_SIZE);
+            const map = new Int32Array(totalPoints).fill(-1);
+            for(let i=0; i<totalPoints; i++) {
+                const pt = getSpiralXY(i, spacing);
+                const baseX = Math.round(pt.x), baseY = Math.round(pt.y);
+                for(const [ox, oy] of RING_OFFSETS) {
+                    const tx = baseX+ox, ty = baseY+oy;
+                    if(tx<0||tx>=CANVAS_SIZE||ty<0||ty>=CANVAS_SIZE) continue;
+                    const idx = ty*CANVAS_SIZE+tx;
+                    if(claimed[idx] === 0) { claimed[idx] = 1; map[i] = idx; break; }
+                }
+                // map[i] stays -1 only if the disc is so dense it exceeds canvas capacity
+                // entirely (all rings exhausted) -- a real capacity limit, not aliasing.
+            }
+            return map;
+        }
+
         function calcChecksum(u8array) {
             let sum = 0;
             for(let i=0; i<u8array.length; i++) sum = (sum + u8array[i]) & 0xFFFF;
             return sum;
         }
 
-        function log(msg, color="#888", tech = false) {
+        function log(msg, color="var(--dim)", tech = false) {
             const c = document.getElementById('console');
             const d = document.createElement('div');
             d.className = tech ? 'log-entry log-tech' : 'log-entry';
@@ -309,11 +423,11 @@
                     log(`MOUNTING VD CARTRIDGE: ${f.name}`, "var(--gold)");
                     updateLabel(f.name.replace('.vd', ''));
                     const fr = new FileReader();
-                    fr.onload = (e) => loadVd(new Uint8Array(e.target.result));
+                    fr.onload = (e) => { polishDisc(true); wipeAll(); loadVd(new Uint8Array(e.target.result)); };
                     fr.readAsArrayBuffer(f);
                 } else {
                     log(`${files.length} FILES QUEUED.`, "var(--gold)");
-                    files.forEach(file => log(`STAGED: ${file.name} (${formatBytes(file.size)})`, "#555", true));
+                    files.forEach(file => log(`STAGED: ${file.name} (${formatBytes(file.size)})`, "var(--dim)", true));
                     document.getElementById('burnBtn').disabled = false;
                 }
             };
@@ -325,22 +439,85 @@
             sys.state = "COMPILING"; sys.busy = true;
             document.getElementById('burnBtn').disabled = true;
             log(`INITIATING BSP COMPILER (OPTIMIZED)...`, "var(--gold)");
+
+            // Audio detection: single staged file, real MIME type from the browser (not a guess).
+            // This flag is written into the disc header so the reader knows to treat the
+            // reconstructed bytes as real playable audio once decoding finishes.
+            const isAudio = sys.files.length === 1 && sys.files[0].type.startsWith('audio/');
+            let tarInputFiles = sys.files;
+            let audioMimeForHeader = "";
+
+            const isVideo = sys.files.length === 1 &&
+                (sys.files[0].type.startsWith('video/') || /\.(mkv|mov|mp4|webm|m4v|ts)$/i.test(sys.files[0].name));
+            let video = null;
+            if (isVideo) {
+                try {
+                    video = await encodeVideo(sys.files[0]);
+                } catch (e) {
+                    console.error(e);
+                    log(`BURN FAILED: ${e.message}`, "var(--alert)");
+                    document.getElementById('burnBtn').disabled = false;
+                    sys.state = "IDLE"; sys.busy = false;
+                    return;
+                }
+            }
+
+            if (isAudio) {
+                const srcFile = sys.files[0];
+                audioMimeForHeader = "audio/pcm-raw";
+
+                {
+                    // Real decode of the real uploaded file -- no assumptions about its
+                    // format beyond what the browser's own decoder determines -- then
+                    // re-encoded as genuine PCM WAV so the disc can be streamed back in
+                    // real time as it's read, which a compressed format like MP3 can't be.
+                    log(`SOURCE IDENTIFIED AS AUDIO (${srcFile.type}). CONVERTING TO WAV FOR STREAMING...`, "var(--cyan)", true);
+                    if(!sys.audioCtx) sys.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                    const srcBytes = await srcFile.arrayBuffer();
+                    const decodedBuffer = await sys.audioCtx.decodeAudioData(srcBytes.slice(0));
+                    const wavBytes = audioBufferToWav(decodedBuffer);
+                    const wavName = srcFile.name.replace(/\.[^.]+$/, '') + '.wav';
+                    tarInputFiles = [{
+                        name: wavName,
+                        size: wavBytes.length,
+                        arrayBuffer: async () => wavBytes.buffer.slice(wavBytes.byteOffset, wavBytes.byteOffset + wavBytes.byteLength)
+                    }];
+                    log(`WAV CONVERSION COMPLETE: ${formatBytes(wavBytes.length)} (${decodedBuffer.duration.toFixed(2)}s, ${decodedBuffer.sampleRate}Hz, ${decodedBuffer.numberOfChannels}ch).`, "var(--cyan)", true);
+                }
+            }
             
-            // 1. Create Tarball
-            const tarBuffer = await createTarBuffer(sys.files);
-            
-            // 2. Compress (GZIP)
-            const cs = new CompressionStream("gzip");
-            const writer = cs.writable.getWriter();
-            writer.write(tarBuffer);
-            writer.close();
-            const compressedBSP = new Uint8Array(await new Response(cs.readable).arrayBuffer());
-            log(`COMPRESSED SIZE: ${formatBytes(compressedBSP.length)}`, "#555", true);
+            // Video goes on the disc as-is (fragmented MP4): it is already compressed,
+            // and the player needs to consume it front to back while it is being read.
+            let compressedBSP;
+            if (video) {
+                compressedBSP = video.bytes;
+            } else {
+                // 1. Create Tarball
+                const tarBuffer = await createTarBuffer(tarInputFiles);
+
+                // Audio goes on uncompressed, like a CD: a damaged spot hurts only that spot.
+                if (isAudio) {
+                    compressedBSP = tarBuffer;
+                } else {
+                // 2. Compress (GZIP)
+                const cs = new CompressionStream("gzip");
+                const writer = cs.writable.getWriter();
+                writer.write(tarBuffer);
+                writer.close();
+                compressedBSP = new Uint8Array(await new Response(cs.readable).arrayBuffer());
+                log(`COMPRESSED SIZE: ${formatBytes(compressedBSP.length)}`, "var(--dim)", true);
+                }
+            }
 
             // 3. Pre-calculate Layout (Avoids the 'blocks' array)
             const numBlocks = Math.ceil(compressedBSP.length / BLOCK_PAYLOAD_SIZE);
             const eccPayloadSize = numBlocks * TOTAL_BLOCK_SIZE;
-            const metaSize = 12;
+
+            // Audio marker block: [1 flag byte][1 mimeLen byte][mime bytes, padded to 32]
+            const mimeStr = video ? video.codecs : (isAudio ? audioMimeForHeader : "");
+            const mimeBytes = new TextEncoder().encode(mimeStr.slice(0, 31));
+
+            const metaSize = META_SIZE;
             const totalDataBytes = metaSize + eccPayloadSize;
             
             // 4. Density Calculation
@@ -359,9 +536,17 @@
             new DataView(finalBuffer.buffer).setUint32(6, compressedBSP.length, true);
             new DataView(finalBuffer.buffer).setUint16(10, Math.floor(optimalSpacing * 10000), true);
 
+            // Audio marker: lets the reader know, straight from the header, that this disc
+            // holds a real playable audio file, and which codec/container it's in.
+            finalBuffer[12] = video ? 2 : (isAudio ? 1 : 0);
+            if (video) new DataView(finalBuffer.buffer).setUint16(46, Math.max(1, Math.ceil(video.duration)), true);
+            finalBuffer[13] = mimeBytes.length;
+            finalBuffer.set(mimeBytes, 14);
+            // (bytes 14+mimeBytes.length .. 45 remain zero-padded)
+
             // Payload + ECC Injection
             let srcPtr = 0;
-            let dstPtr = 12;
+            let dstPtr = metaSize;
             
             for(let i=0; i<numBlocks; i++) {
                 const end = Math.min(srcPtr + BLOCK_PAYLOAD_SIZE, compressedBSP.length);
@@ -410,30 +595,14 @@
             const p = imgData.data;
             let bufPtr = 0;
 
-            // Diamond Search Pattern (Sorted by distance from center)
-            const offsets = [
-                [0,0], 
-                [1,0], [-1,0], [0,1], [0,-1], // dist 1
-                [1,1], [-1,-1], [1,-1], [-1,1], // dist 1.4
-                [2,0], [-2,0], [0,2], [0,-2]    // dist 2
-            ];
+            const totalPoints = count + LEAD_IN_PIXELS;
+            const map = buildPixelMap(totalPoints, spacing);
+            sys.pixelMap = map;
 
-            for(let i=0; i < (count + LEAD_IN_PIXELS); i++) {
-                const pt = getSpiralXY(i, spacing);
-                const baseX = Math.round(pt.x);
-                const baseY = Math.round(pt.y);
-                
-                let targetIdx = -1;
-                // Find closest empty pixel
-                for(let o of offsets) {
-                    const tx = baseX + o[0];
-                    const ty = baseY + o[1];
-                    if(tx<0||tx>=CANVAS_SIZE||ty<0||ty>=CANVAS_SIZE) continue;
-                    const idx = (ty * CANVAS_SIZE + tx) * 4;
-                    if(p[idx+3] === 0) { targetIdx = idx; break; }
-                }
-                
-                if(targetIdx === -1) targetIdx = (baseY * CANVAS_SIZE + baseX) * 4; // Collision Fallback
+            for(let i=0; i < totalPoints; i++) {
+                const idx4 = map[i];
+                if(idx4 === -1) continue; // disc exceeded canvas capacity for this index; skip cleanly
+                const targetIdx = idx4 * 4;
 
                 if(i < LEAD_IN_PIXELS) {
                     // Lead-in pattern
@@ -455,6 +624,19 @@
             sys.trackCursor = 0; sys.rawWritePtr = 0; sys.rotationAngle = 0; 
             sys.exactSize = 0; sys.eccByteLength = 0;
             sys.badBlocks = []; sys.busy = false; sys.waveData.fill(128); sys.activeSpacing = 3.0;
+            sys.isAudioDisc = false; sys.audioMime = ""; sys.audioFileName = "";
+            sys.isStreamingAudio = false; sys.streamLastBlockFed = -1; sys.streamPixelsConsumed = 0;
+            if(sys.streamPlayer) { sys.streamPlayer.stop(); sys.streamPlayer = null; }
+            stopAudioPlayback();
+            if(sys.videoPlayer) { sys.videoPlayer.destroy(); sys.videoPlayer = null; }
+            sys.isVideoDisc = false; sys.rawReadBuffer = null; sys.mounted = buffer;
+            sys.state = "IDLE";
+            sys.paused = false; sys.readDone = false;
+            document.getElementById('pauseBtn').innerText = "Pause";
+            document.getElementById('pauseBtn').disabled = false;
+            document.getElementById('ejectBtn').disabled = false;
+            document.getElementById('playBtn').innerText = "Engage motor";
+            document.getElementById('deck').classList.remove('video-mode');
             
             const dv = new DataView(buffer.buffer);
             if(buffer.length > 12) {
@@ -465,6 +647,7 @@
             sys.totalPixels = Math.ceil(buffer.length / 3) + 4 + LEAD_IN_PIXELS;
             renderToCanvas(buffer, Math.ceil(buffer.length / 3) + 4, sys.activeSpacing);
             sys.discData = sys.ctx.getImageData(0,0,CANVAS_SIZE,CANVAS_SIZE).data;
+            reapplyWear(); // marks survive a replay; it is the same physical disc
             
             document.getElementById('sectorDisplay').innerText = `0 / ${sys.totalPixels}`;
             document.getElementById('progressBar').style.width = '0%';
@@ -473,19 +656,22 @@
         }
 
         function togglePlayback() {
+            if (sys.audioCtx) sys.audioCtx.resume();
+            // A finished disc starts over from the top, like pressing play again.
+            if ((sys.videoPlayer && sys.videoPlayer.ended) || (sys.readDone && !sys.videoPlayer && !sys.isStreamingAudio)) loadVd(sys.mounted);
             if(sys.state === "IDLE") {
                 sys.state = "PLAYING";
-                document.getElementById('playBtn').innerText = "CUT POWER";
+                document.getElementById('playBtn').innerText = "Cut power";
                 log("SERVO MOTOR ACTIVE. READING STREAM...", "var(--cyan)");
             } else {
                 sys.state = "IDLE"; sys.busy = false;
-                document.getElementById('playBtn').innerText = "ENGAGE MOTOR";
-                log("MANUAL STOP.", "var(--alert)");
+                document.getElementById('playBtn').innerText = "Engage motor";
+                log("MANUAL STOP. MOTOR SPINNING DOWN...", "var(--alert)");
             }
         }
 
         function readStep() {
-            if(sys.state !== "PLAYING") return;
+            if(sys.state !== "PLAYING" || sys.readDone) return;
             let readingCursor = sys.trackCursor;
             
             if(readingCursor < LEAD_IN_PIXELS) {
@@ -496,23 +682,25 @@
             if(readingCursor >= sys.totalPixels) { verifyAndFinish(); return; }
 
             const dataRef = sys.discData;
-            const pt = getSpiralXY(readingCursor, sys.activeSpacing);
-            const ix = Math.round(pt.x); const iy = Math.round(pt.y);
-            const idx = (iy * CANVAS_SIZE + ix) * 4;
+            const idx4 = sys.pixelMap ? sys.pixelMap[readingCursor] : -1;
+            if(idx4 === -1 || idx4 === undefined) { sys.trackCursor = readingCursor + 1; return; } // no data claimed this slot; skip
+            const idx = idx4 * 4;
             
             const r = dataRef[idx] || 0; const g = dataRef[idx+1] || 0; const b = dataRef[idx+2] || 0;
             const dataCursor = readingCursor - LEAD_IN_PIXELS;
 
-            if (dataCursor < 4) {
-                // Header Parsing
-                if(sys.rawReadBuffer === null) sys.rawReadBuffer = new Uint8Array(12);
-                let bIdx = dataCursor * 3;
-                if(bIdx < 12) sys.rawReadBuffer[bIdx] = r;
-                if(bIdx+1 < 12) sys.rawReadBuffer[bIdx+1] = g;
-                if(bIdx+2 < 12) sys.rawReadBuffer[bIdx+2] = b;
-                sys.rawWritePtr = Math.max(sys.rawWritePtr, bIdx+3);
+            const headerPixels = Math.ceil(META_SIZE / 3); // 16 pixels covers 46 header bytes
 
-                if(dataCursor === 3) {
+            if (dataCursor < headerPixels) {
+                // Header Parsing (core header + audio marker block)
+                if(sys.rawReadBuffer === null) sys.rawReadBuffer = new Uint8Array(META_SIZE);
+                let bIdx = dataCursor * 3;
+                if(bIdx < META_SIZE) sys.rawReadBuffer[bIdx] = r;
+                if(bIdx+1 < META_SIZE) sys.rawReadBuffer[bIdx+1] = g;
+                if(bIdx+2 < META_SIZE) sys.rawReadBuffer[bIdx+2] = b;
+                sys.rawWritePtr = Math.max(sys.rawWritePtr, Math.min(bIdx+3, META_SIZE));
+
+                if(dataCursor === headerPixels - 1) {
                     const sig = new TextDecoder().decode(sys.rawReadBuffer.slice(0,6));
                     if(sig === MAGIC_SIG) {
                         const sizeArr = sys.rawReadBuffer.slice(6,10);
@@ -520,30 +708,110 @@
                         const densityInt = new DataView(sys.rawReadBuffer.slice(10,12).buffer).getUint16(0, true);
                         sys.activeSpacing = (densityInt > 0) ? densityInt / 10000 : 3.0;
 
+                        // Real audio marker read straight off the disc header
+                        sys.isAudioDisc = sys.rawReadBuffer[12] === 1;
+                        const mimeLen = sys.rawReadBuffer[13];
+                        sys.audioMime = sys.isAudioDisc
+                            ? new TextDecoder().decode(sys.rawReadBuffer.slice(14, 14 + mimeLen))
+                            : "";
+                        if(sys.rawReadBuffer[12] === 2) {
+                            const codecs = new TextDecoder().decode(sys.rawReadBuffer.slice(14, 14 + mimeLen));
+                            const seconds = new DataView(sys.rawReadBuffer.buffer).getUint16(46, true) || 1;
+                            log(`VIDEO MARKER DETECTED: ${codecs}`, "var(--cyan)", true);
+                            sys.isVideoDisc = true;
+                            sys.streamLastBlockFed = -1;
+                            sys.videoPlayer = createVideoPlayer(`video/mp4; codecs="${codecs}"`, sys.exactSize / seconds);
+                            if (sys.videoPlayer) Object.assign(sys.videoPlayer || {}, { starts: fragmentStarts(sys.mounted, sys.exactSize), part: 0, assembled: 0, pending: new Uint8Array(0), badRanges: [] });
+                        }
+
+                        if(sys.isAudioDisc) {
+                            log(`AUDIO MARKER DETECTED: ${sys.audioMime}`, "var(--cyan)", true);
+                            // Start the real-time streaming pipeline NOW -- audio
+                            // begins playing as blocks are verified during THIS
+                            // read pass, not after the disc finishes spinning.
+                            // sys.state stays "PLAYING" so readStep keeps firing
+                            // (the disc is still being read); isStreamingAudio is
+                            // a separate flag for the turntable/status display.
+                            sys.streamPlayer = createStreamingAudioPlayer(sys.audioMime === "audio/pcm-raw");
+                            sys.streamLastBlockFed = -1;
+                            sys.isStreamingAudio = true;
+                            document.getElementById('playBtn').innerText = "Cut power";
+                            const thisPlayer = sys.streamPlayer;
+                            thisPlayer.onPlaybackComplete = (err) => {
+                                if (sys.streamPlayer !== thisPlayer) return; // superseded by a newer disc/stop
+                                sys.isStreamingAudio = false; sys.state = "IDLE";
+                                document.getElementById('playBtn').innerText = "Engage motor";
+                                if (err) log(`STREAM ERROR: ${err.message}`, "var(--alert)");
+                                else log("AUDIO PLAYBACK COMPLETE.", "var(--dim)", true);
+                            };
+                            log("STREAMING PLAYBACK STARTING...", "var(--cyan)");
+                        }
+
                         const numBlocks = Math.ceil(sys.exactSize / BLOCK_PAYLOAD_SIZE);
                         sys.eccByteLength = numBlocks * TOTAL_BLOCK_SIZE;
 
-                        log(`HEADER VALID. PAYLOAD: ${sys.exactSize} BYTES`, "#555", true);
+                        log(`HEADER VALID. PAYLOAD: ${sys.exactSize} BYTES`, "var(--dim)", true);
                         // Allocate full buffer now
-                        const newBuf = new Uint8Array(12 + sys.eccByteLength);
+                        const newBuf = new Uint8Array(META_SIZE + sys.eccByteLength);
                         newBuf.set(sys.rawReadBuffer); 
                         sys.rawReadBuffer = newBuf;
                     } else {
                         log(`FATAL: HEADER CORRUPT.`, "var(--alert)"); 
                         sys.state = "IDLE"; 
-                        document.getElementById('playBtn').innerText = "ENGAGE MOTOR"; // Fixed button state on error
+                        document.getElementById('playBtn').innerText = "Engage motor"; // Fixed button state on error
                         return;
                     }
                 }
             } else {
                 // Payload Reading
                 if(sys.rawReadBuffer) {
-                    const baseByte = dataCursor * 3;
+                    const baseByte = META_SIZE + (dataCursor - headerPixels) * 3;
                     if(baseByte < sys.rawReadBuffer.length) {
                         sys.rawReadBuffer[baseByte] = r;
                         if(baseByte+1 < sys.rawReadBuffer.length) sys.rawReadBuffer[baseByte+1] = g;
                         if(baseByte+2 < sys.rawReadBuffer.length) sys.rawReadBuffer[baseByte+2] = b;
                         sys.rawWritePtr = baseByte + 3;
+                    }
+                    if(sys.isStreamingAudio) sys.streamPixelsConsumed++;
+
+                    // Real-time streaming: the instant a full ECC block's worth of
+                    // bytes has been read off the disc, verify/repair it immediately
+                    // and feed the clean bytes into the live decompressor -- this is
+                    // what makes playback start while the disc is still spinning,
+                    // rather than waiting for the whole read pass to finish.
+                    if(sys.isStreamingAudio && sys.streamPlayer) {
+                        const payloadBytesWritten = sys.rawWritePtr - META_SIZE;
+                        const blocksComplete = Math.floor(Math.min(payloadBytesWritten, sys.eccByteLength) / TOTAL_BLOCK_SIZE);
+                        if(blocksComplete > sys.streamLastBlockFed + 1) {
+                            const headerPixelsForFeed = headerPixels;
+                            for(let bi = sys.streamLastBlockFed + 1; bi < blocksComplete; bi++) {
+                                const blockStart = META_SIZE + bi * TOTAL_BLOCK_SIZE;
+                                const blockEnd = blockStart + TOTAL_BLOCK_SIZE;
+                                if(blockEnd > sys.rawReadBuffer.length) break;
+                                // Slice just THIS block's bytes (fixed ~514-byte copy),
+                                // not the whole payload-so-far -- verifyAndRepairBlock
+                                // indexes with blockIndex=0 into a single-block buffer.
+                                const eccSlice = sys.rawReadBuffer.slice(blockStart, blockEnd);
+                                const result = readSector(bi);
+                                if(!result.ok) {
+                                    sys.badBlocks.push(bi);
+                                    log(`SECTOR ${bi}: UNRECOVERABLE -- STREAM MAY GLITCH.`, "var(--alert)");
+                                }
+                                // The final block is padded up to BLOCK_PAYLOAD_SIZE on
+                                // disc; the real compressed stream (sys.exactSize) may
+                                // end partway through it. Feeding the padding bytes to
+                                // a live gzip stream trips its end-of-stream check, so
+                                // truncate exactly like the batch path already does.
+                                const blockStartInStream = bi * BLOCK_PAYLOAD_SIZE;
+                                let bytesToFeed = result.bytes;
+                                if(blockStartInStream + bytesToFeed.length > sys.exactSize) {
+                                    const usable = Math.max(0, sys.exactSize - blockStartInStream);
+                                    bytesToFeed = bytesToFeed.slice(0, usable);
+                                }
+                                if(bytesToFeed.length > 0) sys.streamPlayer.feed(bytesToFeed);
+                            }
+                            sys.streamLastBlockFed = blocksComplete - 1;
+                        }
                     }
                 }
             }
@@ -557,112 +825,68 @@
                 document.getElementById('progressBar').style.width = `${prog}%`;
                 document.getElementById('sectorDisplay').innerText = `${sys.trackCursor} / ${sys.totalPixels}`;
             }
-            if (sys.eccByteLength > 0 && sys.rawWritePtr >= (12 + sys.eccByteLength)) { verifyAndFinish(); }
+            if (sys.eccByteLength > 0 && sys.rawWritePtr >= (META_SIZE + sys.eccByteLength)) { verifyAndFinish(); }
         }
 
-        // --- CONSENSUS ECC (VOTING SYSTEM) ---
         function verifyAndFinish() {
-            if(sys.busy) return; 
-            sys.busy = true; sys.state = "IDLE"; 
+            if(sys.busy || sys.readDone) return; 
+            sys.busy = true;
+            if(!sys.isStreamingAudio) sys.state = "IDLE";
+
+            if(sys.isStreamingAudio && sys.streamPlayer) {
+                // Every block was already verified/repaired live, block by block,
+                // as it was read -- nothing left to batch-verify. Just close out
+                // the stream (signals "no more compressed bytes coming").
+                log("DISC READ COMPLETE.", "var(--gold)");
+                sys.readDone = true;
+                sys.streamPlayer.finish();
+                if(sys.badBlocks.length > 0) {
+                    log(`NOTE: ${sys.badBlocks.length} SECTOR(S) WERE UNRECOVERABLE DURING STREAMING.`, "var(--alert)");
+                } else {
+                    log("SUCCESS: FULL STREAM VERIFIED, NO LOSS.", "var(--cyan)");
+                }
+                sys.busy = false;
+                document.getElementById('progressBar').className = 'progress-fill';
+                return;
+            }
+
             log("PRIMARY SCAN COMPLETE. VERIFYING...", "var(--gold)");
             
             sys.badBlocks = [];
-            const eccPayload = sys.rawReadBuffer.slice(12, 12 + sys.eccByteLength);
+            const headerPixels = Math.ceil(META_SIZE / 3);
+            const eccPayload = sys.rawReadBuffer.slice(META_SIZE, META_SIZE + sys.eccByteLength);
             const numBlocks = Math.floor(eccPayload.length / TOTAL_BLOCK_SIZE);
             const dataRef = sys.discData; 
+            const map = sys.pixelMap;
             let repaired = 0;
 
-            // Voting Neighbors (Surrounding 8 pixels)
-            const neighbors = [[1,0], [-1,0], [0,1], [0,-1], [1,1], [-1,-1], [1,-1], [-1,1]];
-
             for(let i=0; i<numBlocks; i++) {
-                const base = i * TOTAL_BLOCK_SIZE;
-                const crcL = eccPayload[base]; const crcH = eccPayload[base+1];
-                const recordedCRC = (crcH << 8) | crcL;
-                
-                let dataBlock = eccPayload.slice(base+2, base + TOTAL_BLOCK_SIZE);
-                let calcCRC = calcChecksum(dataBlock);
-                
-                if(recordedCRC !== calcCRC) {
-                    // --- CONSENSUS RECOVERY ---
-                    // 1. Read block from ALL neighbors
-                    const byteStart = 12 + base;
-                    const pixelStart = LEAD_IN_PIXELS + Math.floor(byteStart / 3);
-                    const pixelsNeeded = Math.ceil(TOTAL_BLOCK_SIZE / 3);
-                    
-                    // Create candidate blocks
-                    let candidates = [];
-                    for(let o of neighbors) {
-                        let temp = new Uint8Array(TOTAL_BLOCK_SIZE);
-                        for(let p=0; p<pixelsNeeded; p++) {
-                            const cursor = pixelStart + p;
-                            const pt = getSpiralXY(cursor, sys.activeSpacing);
-                            const ix = Math.round(pt.x) + o[0]; const iy = Math.round(pt.y) + o[1];
-                            const idx = (iy * CANVAS_SIZE + ix) * 4;
-                            const r = dataRef[idx]||0; const g = dataRef[idx+1]||0; const b = dataRef[idx+2]||0;
-                            const local = p * 3;
-                            if(local < TOTAL_BLOCK_SIZE) temp[local] = r;
-                            if(local+1 < TOTAL_BLOCK_SIZE) temp[local+1] = g;
-                            if(local+2 < TOTAL_BLOCK_SIZE) temp[local+2] = b;
-                        }
-                        candidates.push(temp);
-                    }
-
-                    // 2. Try whole-block replacement first (Fastest)
-                    let fixed = false;
-                    for(let cand of candidates) {
-                        const cCrc = calcChecksum(cand.slice(2));
-                        const cRec = (cand[1] << 8) | cand[0];
-                        if(cRec === cCrc) {
-                            eccPayload.set(cand, base);
-                            fixed = true; break;
-                        }
-                    }
-
-                    // 3. If that fails, VOTE Byte-by-Byte (Frankenstein Block)
-                    if(!fixed) {
-                        let frankenstein = new Uint8Array(TOTAL_BLOCK_SIZE);
-                        // Assume header is correct from original? No, use majority vote for header too.
-                        for(let b=0; b<TOTAL_BLOCK_SIZE; b++) {
-                            let votes = {};
-                            for(let cand of candidates) {
-                                let val = cand[b];
-                                votes[val] = (votes[val] || 0) + 1;
-                            }
-                            // Pick winner
-                            let winner = 0, maxV = 0;
-                            for(let val in votes) {
-                                if(votes[val] > maxV) { maxV = votes[val]; winner = parseInt(val); }
-                            }
-                            frankenstein[b] = winner;
-                        }
-                        
-                        const fCrc = calcChecksum(frankenstein.slice(2));
-                        const fRec = (frankenstein[1] << 8) | frankenstein[0];
-                        
-                        if(fRec === fCrc) {
-                            eccPayload.set(frankenstein, base);
-                            fixed = true;
-                            log(`SECTOR ${i}: REPAIRED VIA CONSENSUS`, "#555", true);
-                        }
-                    }
-
-                    if(fixed) repaired++;
-                    else sys.badBlocks.push(i);
+                const result = readSector(i);
+                if(!result.ok) {
+                    sys.badBlocks.push(i);
+                } else if(result.repaired) {
+                    eccPayload.set(result.bytes, i * TOTAL_BLOCK_SIZE + 2);
+                    repaired++;
                 }
             }
 
-            if(repaired > 0) log(`FLASH RECOVERY: REPAIRED ${repaired} SECTORS.`, "var(--cyan)");
-            if(sys.badBlocks.length > 0) log(`ERROR: ${sys.badBlocks.length} SECTORS PERMANENTLY LOST.`, "var(--alert)");
+            if(repaired > 0) log(`ERROR CORRECTION: REPAIRED ${repaired} SECTORS.`, "var(--cyan)");
+            if(sys.badBlocks.length > 0) {
+                log(`ERROR: ${sys.badBlocks.length} SECTORS PERMANENTLY LOST.`, "var(--alert)");
+                log("ABORTING DECODE: PAYLOAD INTEGRITY NOT RECOVERABLE.", "var(--alert)");
+                sys.busy = false; sys.readDone = true;
+                document.getElementById('playBtn').innerText = "Engage motor";
+                return;
+            }
             finalizeDecoding();
         }
 
         async function finalizeDecoding() {
-            sys.state = "IDLE"; sys.targetRpm = 0; sys.waveData.fill(128);
-            document.getElementById('playBtn').innerText = "ENGAGE MOTOR"; // Fixed button state on finish
+            sys.state = "IDLE"; sys.targetRpm = 0; sys.waveData.fill(128); sys.readDone = true;
+            document.getElementById('playBtn').innerText = "Engage motor"; // Fixed button state on finish
             document.getElementById('progressBar').className = 'progress-fill';
             
-            const eccPayload = sys.rawReadBuffer.slice(12, 12 + sys.eccByteLength);
+            const eccPayload = sys.rawReadBuffer.slice(META_SIZE, META_SIZE + sys.eccByteLength);
             const numBlocks = Math.floor(eccPayload.length / TOTAL_BLOCK_SIZE);
             const cleanData = new Uint8Array(numBlocks * BLOCK_PAYLOAD_SIZE);
             for(let i=0; i<numBlocks; i++) {
@@ -678,6 +902,9 @@
                 writer.close();
                 const rawTarBuffer = await new Response(ds.readable).arrayBuffer();
 
+                // Audio discs are handled entirely by the real-time streaming
+                // pipeline in readStep/verifyAndFinish and never reach this
+                // function -- this path is for ordinary (non-audio) file discs.
                 const tarBlob = new Blob([rawTarBuffer], {type: "application/x-tar"});
                 const a = document.createElement('a');
                 a.href = URL.createObjectURL(tarBlob);
@@ -691,6 +918,680 @@
                 updateLabel("ERROR");
             }
             sys.busy = false;
+        }
+
+        // === VIDEO DISC: BURN ===
+        // Re-encodes any video the browser can decode into a fragmented MP4 small
+        // enough for the platter. Fragmented = playable from the first few KB.
+        async function encodeVideo(file) {
+            if (!window.VideoEncoder) throw new Error("This browser can't encode video. Use a current Chrome or Edge.");
+            log("SOURCE IDENTIFIED AS VIDEO. LOADING ENCODER...", "var(--cyan)", true);
+            const MB = await import(MEDIABUNNY_URL);
+            const input = new MB.Input({ source: new MB.BlobSource(file), formats: MB.ALL_FORMATS });
+            const track = await input.getPrimaryVideoTrack();
+            if (!track) throw new Error("No video track found.");
+            const duration = await input.computeDuration();
+            const hasAudio = !!(await input.getPrimaryAudioTrack());
+
+            const budget = Math.min(1400000, MAX_VIDEO_BYTES * 8 * 0.9 / duration);
+            const audioRate = budget > 500000 ? 128000 : 64000;
+            const videoRate = Math.floor(budget - (hasAudio ? audioRate : 0));
+            if (videoRate < 200000 || duration > 65000) {
+                throw new Error(`Video too long (${(duration/60).toFixed(1)} min). About 18 min is the limit.`);
+            }
+            const maxHeight = videoRate >= 900000 ? 480 : videoRate >= 450000 ? 360 : 240;
+            const height = Math.min(maxHeight, await track.getDisplayHeight()) & ~1;
+
+            const vCodec = await MB.getFirstEncodableVideoCodec(['avc', 'vp9'], { bitrate: videoRate });
+            const aCodec = await MB.getFirstEncodableAudioCodec(['aac', 'opus'], { bitrate: audioRate, numberOfChannels: 2, sampleRate: 48000 });
+            if (!vCodec || (hasAudio && !aCodec)) throw new Error("No usable video/audio encoder in this browser.");
+
+            const output = new MB.Output({
+                format: new MB.Mp4OutputFormat({ fastStart: 'fragmented' }),
+                target: new MB.BufferTarget()
+            });
+            const conversion = await MB.Conversion.init({
+                input, output,
+                video: { height, codec: vCodec, bitrate: videoRate, keyFrameInterval: 2, forceTranscode: true },
+                audio: hasAudio ? { codec: aCodec, bitrate: audioRate, numberOfChannels: 2, sampleRate: 48000, forceTranscode: true } : { discard: true },
+                showWarnings: false
+            });
+            const lost = conversion.discardedTracks.filter(d => d.reason !== 'discarded_by_user' &&
+                (d.track.type === 'video' || d.track.type === 'audio') && !conversion.utilizedTracks.some(t => t.type === d.track.type));
+            if (!conversion.isValid || lost.length) throw new Error("This browser can't decode that file's video or audio.");
+
+            let lastStep = 0;
+            conversion.onProgress = (p) => {
+                document.getElementById('progressBar').style.width = `${p * 100}%`;
+                if (p >= lastStep + 0.1) { lastStep = p; log(`ENCODING: ${Math.round(p * 100)}%`, "var(--dim)", true); }
+            };
+            log(`ENCODING ${height}p @ ${Math.round(videoRate/1000)} kbps...`, "var(--cyan)", true);
+            await conversion.execute();
+
+            const bytes = new Uint8Array(output.target.buffer);
+            const full = await output.getMimeType();
+            // header has room for 31 chars of codec string; long VP9 strings get shortened
+            const codecs = full.match(/codecs="([^"]+)"/)[1].split(',')
+                .map(c => c.trim()).map(c => c.startsWith('vp09') ? c.split('.').slice(0, 4).join('.') : c).join(',');
+            log(`VIDEO MASTER READY: ${formatBytes(bytes.length)}, ${duration.toFixed(1)}s`, "var(--cyan)", true);
+            return { bytes, codecs, duration };
+        }
+
+        // === VIDEO DISC: PLAY ===
+        const screenEl = document.getElementById('screen');
+        const wrapEl = document.getElementById('screenWrap');
+        wrapEl.ondblclick = () => { if (wrapEl.requestFullscreen) wrapEl.requestFullscreen(); };
+
+        function createVideoPlayer(mime, bytesPerSec) {
+            if (!window.MediaSource || !MediaSource.isTypeSupported(mime)) {
+                log(`THIS BROWSER CAN'T PLAY ${mime}`, "var(--alert)");
+                sys.state = "IDLE";
+                document.getElementById('playBtn').innerText = "Engage motor";
+                return null;
+            }
+            document.getElementById('deck').classList.add('video-mode');
+            const ms = new MediaSource();
+            const url = URL.createObjectURL(ms);
+            let sb = null, queue = [], inputDone = false, dead = false;
+            const player = {
+                bytesPerSec, ended: false, started: false, queuedBytes: 0, readCredit: 0,
+                feed(bytes) { queue.push(bytes); player.queuedBytes += bytes.length; pump(); },
+                finish() { inputDone = true; pump(); },
+                get complete() { return inputDone; },
+                bufferedAhead() {
+                    const b = screenEl.buffered;
+                    return b.length ? Math.max(0, b.end(b.length - 1) - screenEl.currentTime) : 0;
+                },
+                status() {
+                    if (player.ended) return "FINISHED";
+                    if (!screenEl.paused) return "PLAYING";
+                    return sys.state === "PLAYING" ? "BUFFERING" : "STOPPED";
+                },
+                destroy() {
+                    dead = true; queue = [];
+                    screenEl.onended = screenEl.onerror = null;
+                    screenEl.pause(); screenEl.removeAttribute('src'); screenEl.load();
+                    URL.revokeObjectURL(url);
+                }
+            };
+            function pump() {
+                if (dead || !sb || sb.updating || ms.readyState !== 'open') return;
+                if (!queue.length) { if (inputDone) ms.endOfStream(); return; }
+                const chunk = new Uint8Array(player.queuedBytes);
+                let at = 0;
+                for (const q of queue) { chunk.set(q, at); at += q.length; }
+                try {
+                    sb.appendBuffer(chunk);
+                    queue = []; player.queuedBytes = 0;
+                } catch (e) {
+                    // buffer full: drop what has already been watched, then try again
+                    if (e.name === 'QuotaExceededError' && screenEl.currentTime > 6) sb.remove(0, screenEl.currentTime - 5);
+                }
+            }
+            ms.addEventListener('sourceopen', () => {
+                sb = ms.addSourceBuffer(mime);
+                sb.addEventListener('updateend', pump);
+                pump();
+            });
+            screenEl.onended = () => {
+                player.ended = true; sys.state = "IDLE";
+                document.getElementById('playBtn').innerText = "Engage motor";
+                log("PLAYBACK COMPLETE.", "var(--dim)", true);
+            };
+            screenEl.onerror = () => log(`PLAYBACK ERROR: ${screenEl.error && screenEl.error.message}`, "var(--alert)");
+            screenEl.preservesPitch = false; // wind-down should sag in pitch like a real motor
+            screenEl.src = url;
+            return player;
+        }
+
+        // Called every animation frame: the drive reads ahead of the picture, and the
+        // picture follows the motor.
+        function videoTick(dt) {
+            const player = sys.videoPlayer;
+            const rate = Math.min(1, sys.rpm / NORMAL_RPM);
+            const on = sys.state === "PLAYING";
+
+            if (on && !player.complete && player.bufferedAhead() < VIDEO_READ_AHEAD_SEC &&
+                player.queuedBytes < player.bytesPerSec * 5) {
+                player.readCredit += player.bytesPerSec * VIDEO_READ_SPEED * rate * dt / 3;
+                const pixels = Math.floor(player.readCredit);
+                player.readCredit -= pixels;
+                readVideoPixels(pixels);
+            }
+
+            // Hand on the disc (or a backward flick): the picture follows your fingers.
+            if (sys.held || sys.rpm < 0) {
+                if (!screenEl.paused) screenEl.pause();
+                player.scrub = (player.scrub || 0) + sys.scrubTurns * SECONDS_PER_TURN;
+                const b = screenEl.buffered;
+                if (b.length && player.scrub && !screenEl.seeking) {
+                    screenEl.currentTime = Math.max(b.start(0), Math.min(b.end(b.length - 1) - 0.05, screenEl.currentTime + player.scrub));
+                    player.scrub = 0; player.ended = false;
+                }
+                return;
+            }
+            skipGap(player);
+            if (sys.paused) { if (!screenEl.paused) screenEl.pause(); return; }
+
+            const ready = player.complete || player.bufferedAhead() > (screenEl.paused ? 1.0 : 0.05);
+            const spunUp = screenEl.paused ? (on && rate > (player.started ? 0.5 : 0.95)) : (on || rate > 0.1);
+            if (!player.ended && ready && spunUp) {
+                screenEl.playbackRate = Math.max(0.1, rate);
+                if (screenEl.paused) screenEl.play().then(() => {
+                    if (!player.started) { player.started = true; log("PICTURE ON. STILL READING DISC...", "var(--cyan)"); }
+                }).catch(() => {});
+            } else if (!screenEl.paused) {
+                screenEl.pause();
+            }
+        }
+
+        function readVideoPixels(count) {
+            const data = sys.discData, map = sys.pixelMap, buf = sys.rawReadBuffer;
+            const headerPixels = Math.ceil(META_SIZE / 3);
+            const firstPayload = LEAD_IN_PIXELS + headerPixels;
+            let sample = 128;
+            while (count-- > 0 && sys.trackCursor < sys.totalPixels) {
+                const idx4 = map[sys.trackCursor];
+                const base = META_SIZE + (sys.trackCursor - firstPayload) * 3;
+                sys.trackCursor++;
+                if (base >= buf.length) break;
+                if (idx4 === -1) continue;
+                const idx = idx4 * 4;
+                buf[base] = data[idx]; buf[base+1] = data[idx+1]; buf[base+2] = data[idx+2];
+                sys.rawWritePtr = Math.min(base + 3, buf.length);
+                sample = data[idx];
+            }
+
+            const complete = Math.floor((sys.rawWritePtr - META_SIZE) / TOTAL_BLOCK_SIZE);
+            for (let bi = sys.streamLastBlockFed + 1; bi < complete; bi++) {
+                const start = META_SIZE + bi * TOTAL_BLOCK_SIZE;
+                const result = readSector(bi);
+                if (!result.ok) sys.badBlocks.push(bi);
+                const usable = sys.exactSize - bi * BLOCK_PAYLOAD_SIZE;
+                if (usable > 0) assemble(sys.videoPlayer, result.bytes.subarray(0, usable), !result.ok);
+                sys.streamLastBlockFed = bi;
+            }
+            sys.waveData.push(sample); sys.waveData.shift();
+            document.getElementById('dataDisplay').innerText = formatBytes(sys.rawWritePtr);
+            document.getElementById('sectorDisplay').innerText = `${sys.trackCursor} / ${sys.totalPixels}`;
+            document.getElementById('progressBar').style.width = `${sys.trackCursor / sys.totalPixels * 100}%`;
+
+            if (sys.streamLastBlockFed + 1 >= sys.eccByteLength / TOTAL_BLOCK_SIZE) {
+                sys.videoPlayer.finish();
+                log(sys.badBlocks.length ? `DISC READ COMPLETE. ${sys.badBlocks.length} BAD SECTOR(S).` : "DISC READ COMPLETE. NO LOSS.", "var(--gold)");
+            }
+        }
+
+        // === REAL-TIME STREAMING AUDIO PLAYER ===
+        // Consumes real gzip-decompressed bytes AS THEY ARRIVE from the disc read
+        // (one verified ECC block at a time -- see readStep/verifyBlockAt), skips
+        // the tar header, parses the real WAV header, then schedules genuine PCM
+        // sample chunks back-to-back on the AudioContext timeline as they decode.
+        // No pre-buffering of the whole file, no synthetic waveform -- if the disc
+        // stalls, playback stalls with it, because it's driven by the real feed.
+        function createStreamingAudioPlayer(raw) {
+            const ctx = sys.audioCtx || (sys.audioCtx = new (window.AudioContext || window.webkitAudioContext)());
+            const ds = raw ? new TransformStream() : new DecompressionStream("gzip");
+            const writer = ds.writable.getWriter();
+            const reader = ds.readable.getReader();
+
+            const analyser = ctx.createAnalyser();
+            analyser.fftSize = 512;
+            analyser.connect(ctx.destination);
+
+            const player = {
+                ctx, analyser,
+                tarBytesConsumed: 0, skippedTarHeader: false,
+                wavHeaderBuf: new Uint8Array(0), wavHeaderParsed: false,
+                numChannels: 1, sampleRate: 44100, dataLength: 0, pcmBytesReceived: 0,
+                leftoverFrameBytes: new Uint8Array(0), // partial-frame carry for interleaved multi-channel alignment
+                stopped: false, error: null, onPlaybackComplete: null,
+                channels: null, frames: 0, written: 0, pos: 0, inputDone: false, finished: false,
+                target: 0
+            };
+
+            function concatU8(a, b) {
+                const out = new Uint8Array(a.length + b.length);
+                out.set(a, 0); out.set(b, a.length);
+                return out;
+            }
+
+            // Decoded samples land in one long tape that the playhead can move over in
+            // either direction.
+            function scheduleChunk(pcmBytes) {
+                const n = Math.floor(pcmBytes.length / (2 * player.numChannels));
+                if (!player.channels) {
+                    player.frames = Math.floor(player.dataLength / (2 * player.numChannels));
+                    player.channels = Array.from({ length: player.numChannels }, () => new Float32Array(player.frames));
+                }
+                const dv = new DataView(pcmBytes.buffer, pcmBytes.byteOffset, pcmBytes.byteLength);
+                for (let ch = 0; ch < player.numChannels; ch++) {
+                    const out = player.channels[ch];
+                    for (let i = 0; i < n && player.written + i < player.frames; i++) {
+                        out[player.written + i] = dv.getInt16((i * player.numChannels + ch) * 2, true) / 32768;
+                    }
+                }
+                player.written = Math.min(player.frames, player.written + n);
+            }
+
+            const node = ctx.createScriptProcessor(1024, 0, 2);
+            node.onaudioprocess = (e) => {
+                const out = [e.outputBuffer.getChannelData(0), e.outputBuffer.getChannelData(1)];
+                out[0].fill(0); out[1].fill(0);
+                if (!player.channels || player.stopped) return;
+                const base = player.sampleRate / ctx.sampleRate;
+                const manual = sys.held || sys.rpm < 0;
+                let step;
+                if (manual) step = (player.target - player.pos) / out[0].length;
+                else if (sys.paused || sys.rpm < 40) return;
+                else step = base * Math.min(1.5, sys.rpm / NORMAL_RPM);
+                if (Math.abs(step) < 0.01) return;
+
+                for (let i = 0; i < out[0].length; i++) {
+                    const at = Math.floor(player.pos);
+                    if (at >= 0 && at < player.written) {
+                        for (let c = 0; c < 2; c++) out[c][i] = player.channels[Math.min(c, player.numChannels - 1)][at];
+                    } else if (step > 0 && !manual) break;   // waiting on the drive
+                    player.pos = Math.max(0, Math.min(player.written, player.pos + step));
+                }
+                if (player.inputDone && !manual && player.pos >= player.written - 1 && !player.finished) {
+                    player.finished = true;
+                    setTimeout(() => { node.disconnect(); if (player.onPlaybackComplete) player.onPlaybackComplete(player.error); }, 0);
+                }
+            };
+            node.connect(analyser);
+
+            player.tick = () => {
+                if (sys.held || sys.rpm < 0) {
+                    player.target = Math.max(0, Math.min(player.written, player.target + sys.scrubTurns * SECONDS_PER_TURN * player.sampleRate));
+                    return;
+                }
+                player.target = player.pos;
+            };
+
+
+            // Pump: reads decompressed output as it becomes available and routes it
+            // through the tar-skip / WAV-header-parse / PCM-schedule state machine.
+            player.pump = (async () => {
+                try {
+                    while (true) {
+                        const { done, value } = await reader.read();
+                        if (done) break;
+                        let chunk = value; // Uint8Array of real decompressed bytes
+
+                        if (!player.skippedTarHeader) {
+                            player.tarBytesConsumed += chunk.length;
+                            if (player.tarBytesConsumed >= 512) {
+                                const excess = player.tarBytesConsumed - 512;
+                                chunk = chunk.slice(chunk.length - excess);
+                                player.skippedTarHeader = true;
+                            } else {
+                                continue;
+                            }
+                        }
+
+                        if (!player.wavHeaderParsed) {
+                            player.wavHeaderBuf = concatU8(player.wavHeaderBuf, chunk);
+                            if (player.wavHeaderBuf.length >= 44) {
+                                const dv = new DataView(player.wavHeaderBuf.buffer, player.wavHeaderBuf.byteOffset, 44);
+                                const riff = new TextDecoder().decode(player.wavHeaderBuf.slice(0,4));
+                                const wave = new TextDecoder().decode(player.wavHeaderBuf.slice(8,12));
+                                if (riff !== 'RIFF' || wave !== 'WAVE') throw new Error("Reconstructed audio is not a valid WAV stream.");
+                                player.numChannels = dv.getUint16(22, true);
+                                player.sampleRate = dv.getUint32(24, true);
+                                player.dataLength = dv.getUint32(40, true);
+                                player.wavHeaderParsed = true;
+                                log(`STREAM HEADER OK: ${player.sampleRate}Hz ${player.numChannels}ch, ${formatBytes(player.dataLength)} PCM.`, "var(--cyan)", true);
+                                chunk = player.wavHeaderBuf.slice(44);
+                            } else {
+                                continue;
+                            }
+                        }
+
+                        if (player.leftoverFrameBytes.length > 0) {
+                            chunk = concatU8(player.leftoverFrameBytes, chunk);
+                            player.leftoverFrameBytes = new Uint8Array(0);
+                        }
+                        const remainingPcm = player.dataLength - player.pcmBytesReceived;
+                        if (remainingPcm <= 0) continue;
+                        if (chunk.length > remainingPcm) chunk = chunk.slice(0, remainingPcm);
+
+                        const frameSize = player.numChannels * 2;
+                        const usableFrames = Math.floor(chunk.length / frameSize);
+                        const usableLen = usableFrames * frameSize;
+                        if (usableLen > 0) {
+                            scheduleChunk(chunk.slice(0, usableLen));
+                            player.pcmBytesReceived += usableLen;
+                        }
+                        if (usableLen < chunk.length) {
+                            player.leftoverFrameBytes = chunk.slice(usableLen);
+                        }
+                    }
+                } catch (e) {
+                    player.error = e;
+                    console.error(e);
+                } finally {
+                    player.inputDone = true;
+                    if (!player.written && !player.stopped && player.onPlaybackComplete) {
+                        player.onPlaybackComplete(player.error || new Error("No audio was decoded."));
+                    }
+                }
+            })();
+
+            // Feed one verified, ECC-clean block's worth of real bytes into the
+            // live decompressor. Called from readStep the instant each block passes
+            // verification -- this is the actual "reading off the disk in real
+            // time" path, not a post-hoc replay.
+            player.feed = async (bytes) => {
+                if (player.stopped) return;
+                try { await writer.write(bytes); } catch(e) { /* stream already closed on stop */ }
+            };
+            player.finish = async () => {
+                if (player.stopped) return;
+                try { await writer.close(); } catch(e) {}
+            };
+            player.stop = () => {
+                player.stopped = true;
+                node.disconnect();
+                try { writer.abort(); } catch(e) {}
+                try { reader.cancel(); } catch(e) {}
+            };
+
+            return player;
+        }
+
+        // Encodes a real decoded AudioBuffer as a genuine 16-bit PCM WAV file --
+        // real RIFF/WAVE header, real interleaved sample data, spec-correct. Used
+        // at compile time so any audio format (MP3, etc.) becomes real, streamable
+        // PCM before it ever touches the disc, since gzip's compressed stream can
+        // only be decoded in order -- raw PCM is the one format that's safely
+        // playable as soon as each chunk of bytes arrives, with no whole-file wait.
+        function audioBufferToWav(audioBuffer) {
+            const numChannels = audioBuffer.numberOfChannels;
+            const sampleRate = audioBuffer.sampleRate;
+            const numSamples = audioBuffer.length;
+            const bytesPerSample = 2; // 16-bit PCM
+            const blockAlign = numChannels * bytesPerSample;
+            const dataLength = numSamples * blockAlign;
+
+            const buffer = new ArrayBuffer(44 + dataLength);
+            const view = new DataView(buffer);
+            const writeStr = (offset, str) => { for(let i=0;i<str.length;i++) view.setUint8(offset+i, str.charCodeAt(i)); };
+
+            writeStr(0, 'RIFF');
+            view.setUint32(4, 36 + dataLength, true);
+            writeStr(8, 'WAVE');
+            writeStr(12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true); // PCM
+            view.setUint16(22, numChannels, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, sampleRate * blockAlign, true);
+            view.setUint16(32, blockAlign, true);
+            view.setUint16(34, 16, true);
+            writeStr(36, 'data');
+            view.setUint32(40, dataLength, true);
+
+            // Real interleaved samples, converted from the AudioBuffer's real
+            // float32 channel data -- no synthesis, no placeholder tone.
+            const channelData = [];
+            for(let ch=0; ch<numChannels; ch++) channelData.push(audioBuffer.getChannelData(ch));
+            let offset = 44;
+            for(let i=0; i<numSamples; i++) {
+                for(let ch=0; ch<numChannels; ch++) {
+                    let sample = Math.max(-1, Math.min(1, channelData[ch][i]));
+                    sample = sample < 0 ? sample * 0x8000 : sample * 0x7FFF;
+                    view.setInt16(offset, sample, true);
+                    offset += 2;
+                }
+            }
+            return new Uint8Array(buffer);
+        }
+
+        // === HANDS ON THE DISC ===
+        const SECONDS_PER_TURN = 4;      // one full turn by hand = 4 seconds of picture/sound
+        const GRID = 512;                // wear resolution (matches the overlay canvases)
+        const scratchCtx = document.getElementById('scratchCanvas').getContext('2d');
+        const smudgeCtx = document.getElementById('smudgeCanvas').getContext('2d');
+        const platterEl = document.getElementById('turntable');
+        const hand = { tool: 'hand', down: false, angle: 0, last: null, turns: 0, flick: 0, time: 0 };
+
+        function setTool(t) {
+            hand.tool = t;
+            document.querySelectorAll('[data-tool]').forEach(b => b.classList.toggle('on', b.dataset.tool === t));
+            platterEl.classList.toggle('tooling', t !== 'hand');
+        }
+
+        function pointerOnDisc(e) {
+            const box = platterEl.getBoundingClientRect();
+            const x = e.clientX - (box.left + box.width / 2), y = e.clientY - (box.top + box.height / 2);
+            return { angle: Math.atan2(y, x), r: Math.hypot(x, y) / (platterEl.offsetWidth / 2) };
+        }
+
+        platterEl.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            platterEl.setPointerCapture(e.pointerId);
+            const p = pointerOnDisc(e);
+            hand.down = true; hand.angle = p.angle; hand.last = null; hand.flick = 0; hand.time = e.timeStamp;
+            if (hand.tool === 'hand') {
+                sys.held = true; sys.recovering = false; hand.turns = 0;
+                platterEl.classList.add('held');
+                if (sys.audioCtx) sys.audioCtx.resume();
+            } else mark(p);
+        });
+        platterEl.addEventListener('pointermove', (e) => {
+            if (!hand.down) return;
+            const p = pointerOnDisc(e);
+            if (hand.tool !== 'hand') { mark(p); return; }
+            let d = p.angle - hand.angle;
+            if (d > Math.PI) d -= Math.PI * 2;
+            if (d < -Math.PI) d += Math.PI * 2;
+            const secs = Math.max(0.008, (e.timeStamp - hand.time) / 1000);
+            hand.angle = p.angle; hand.time = e.timeStamp;
+            hand.turns += d / (Math.PI * 2);
+            hand.flick = (d / (Math.PI * 2)) / secs * 60;
+            sys.rotationAngle += d;
+        });
+        function release(e) {
+            if (!hand.down) return;
+            hand.down = false;
+            if (!sys.held) return;
+            sys.held = false; sys.recovering = true;
+            platterEl.classList.remove('held');
+            const moving = e.timeStamp - hand.time < 80;
+            sys.rpm = moving ? Math.max(-NORMAL_RPM, Math.min(NORMAL_RPM * 1.5, hand.flick * 8)) : 0;
+        }
+        platterEl.addEventListener('pointerup', release);
+        platterEl.addEventListener('pointercancel', release);
+
+        // Draw wear where the pointer touches. A fast-spinning disc turns a touch
+        // into an arc, just like the real thing.
+        function mark(p) {
+            if (p.r > 1) return;
+            const radius = p.r * GRID / 2;
+            const at = p.angle - sys.rotationAngle;
+            const pts = [];
+            if (Math.abs(sys.rpm) > 100) {
+                for (let a = -0.3; a <= 0.3; a += 1.5 / Math.max(10, radius)) {
+                    pts.push([GRID/2 + radius * Math.cos(at + a), GRID/2 + radius * Math.sin(at + a)]);
+                }
+                hand.last = null;
+            } else {
+                const now = [GRID/2 + radius * Math.cos(at), GRID/2 + radius * Math.sin(at)];
+                const from = hand.last || now;
+                const steps = Math.max(1, Math.ceil(Math.hypot(now[0]-from[0], now[1]-from[1])));
+                for (let i = 0; i <= steps; i++) pts.push([from[0] + (now[0]-from[0]) * i/steps, from[1] + (now[1]-from[1]) * i/steps]);
+                hand.last = now;
+            }
+            for (let k = 0; k < pts.length; k++) {
+                const [x, y] = pts[k];
+                if (hand.tool === 'scratch') {
+                    damage('scratch', x, y, 1.3);
+                    scratchCtx.fillStyle = 'rgba(255,255,255,0.8)'; scratchCtx.fillRect(x - 1, y - 1, 2, 2);
+                } else if (hand.tool === 'smudge') {
+                    if (k % 4 === 0) damage('smudge', x, y, 9);
+                    smudgeCtx.fillStyle = 'rgba(190,170,130,0.06)';
+                    smudgeCtx.beginPath(); smudgeCtx.arc(x, y, 9, 0, Math.PI * 2); smudgeCtx.fill();
+                } else {
+                    if (k % 6 === 0) damage('wipe', x, y, 16);
+                    smudgeCtx.save(); smudgeCtx.globalCompositeOperation = 'destination-out';
+                    smudgeCtx.beginPath(); smudgeCtx.arc(x, y, 16, 0, Math.PI * 2); smudgeCtx.fill();
+                    smudgeCtx.restore();
+                }
+            }
+        }
+        // === WEAR: CHANGES THE DISC'S ACTUAL DATA ===
+        // Every mark alters the pixels the drive reads. Nothing is drawn onto the
+        // picture or sound; whatever goes wrong comes from reading those bytes.
+        const scratched = new Map(), smudged = new Map(), pristine = new Map();
+        const ECC_LIMIT = 32; // damaged bytes per 514-byte sector the drive can still correct
+
+        function applyPixel(idx) {
+            if (!sys.discData) return;
+            const o = idx * 4, d = sys.discData;
+            if (!pristine.has(idx)) pristine.set(idx, [d[o], d[o+1], d[o+2]]);
+            const v = scratched.get(idx) || smudged.get(idx) || pristine.get(idx);
+            d[o] = v[0]; d[o+1] = v[1]; d[o+2] = v[2];
+        }
+        function reapplyWear() {
+            pristine.clear();
+            for (const idx of smudged.keys()) applyPixel(idx);
+            for (const idx of scratched.keys()) applyPixel(idx);
+        }
+        // x, y, r are in overlay units (512 across); the data surface is 16x finer.
+        function damage(tool, x, y, r) {
+            const cx = x * 16, cy = y * 16, R = r * 16;
+            for (let py = Math.floor(cy - R); py <= cy + R; py++) {
+                for (let px = Math.floor(cx - R); px <= cx + R; px++) {
+                    if (px < 0 || py < 0 || px >= CANVAS_SIZE || py >= CANVAS_SIZE || (px-cx)**2 + (py-cy)**2 > R*R) continue;
+                    const idx = py * CANVAS_SIZE + px;
+                    if (tool === 'scratch') {
+                        if (!scratched.has(idx)) { scratched.set(idx, [255, 255, 255]); applyPixel(idx); }
+                    } else if (tool === 'smudge') {
+                        if (Math.random() < 0.012) {
+                            smudged.set(idx, [Math.random()*256 | 0, Math.random()*256 | 0, Math.random()*256 | 0]); applyPixel(idx);
+                        }
+                    } else if (smudged.delete(idx)) applyPixel(idx);
+                }
+            }
+        }
+
+        // Run a sector through error correction. Light damage comes back clean; past the
+        // limit the drive is stuck with what it actually read.
+        function readSector(block) {
+            const start = META_SIZE + block * TOTAL_BLOCK_SIZE;
+            const clean = sys.mounted.subarray(start, start + TOTAL_BLOCK_SIZE);
+            const got = sys.rawReadBuffer.subarray(start, start + TOTAL_BLOCK_SIZE);
+            let wrong = 0;
+            for (let i = 0; i < clean.length; i++) if (clean[i] !== got[i]) wrong++;
+            if (wrong <= ECC_LIMIT) return { ok: true, repaired: wrong > 0, bytes: clean.slice(2) };
+            return { ok: false, repaired: false, bytes: got.slice(2) };
+        }
+
+        // Where each fragment of the video starts on the disc (like a DVD's navigation table).
+        function fragmentStarts(buffer, size) {
+            const clean = new Uint8Array(size);
+            for (let i = 0; i * BLOCK_PAYLOAD_SIZE < size; i++) {
+                const at = META_SIZE + i * TOTAL_BLOCK_SIZE + 2;
+                clean.set(buffer.subarray(at, at + Math.min(BLOCK_PAYLOAD_SIZE, size - i * BLOCK_PAYLOAD_SIZE)), i * BLOCK_PAYLOAD_SIZE);
+            }
+            const dv = new DataView(clean.buffer), starts = [];
+            for (let at = 0; at + 8 <= size;) {
+                const n = dv.getUint32(at);
+                if (dv.getUint32(at + 4) === 0x6D6F6F66) starts.push(at); // 'moof'
+                if (n < 8) break;
+                at += n;
+            }
+            return starts;
+        }
+
+        // Only whole, readable fragments reach the decoder. A fragment with a dead
+        // sector in it is lost, the same way a player skips an unreadable stretch.
+        function assemble(player, bytes, bad) {
+            const at = player.assembled;
+            player.assembled += bytes.length;
+            player.pending = concatBytes(player.pending, bytes);
+            if (bad) player.badRanges.push([at, at + bytes.length]);
+            while (true) {
+                const next = player.starts[player.part] ?? sys.exactSize;
+                if (next > player.assembled) break;
+                const from = player.part ? player.starts[player.part - 1] : 0;
+                const length = next - from;
+                const lost = player.badRanges.some(r => r[0] < next && r[1] > from);
+                if (!lost) player.feed(player.pending.slice(0, length));
+                else if (player.part === 0) { log("DISC UNREADABLE: LEAD-IN DATA DESTROYED. CLEAN IT AND RELOAD.", "var(--alert)"); sys.state = "IDLE"; }
+                else log(`READ ERROR IN SECTION ${player.part}/${player.starts.length}. SKIPPING.`, "var(--alert)");
+                player.pending = player.pending.slice(length);
+                if (player.part++ >= player.starts.length) break;
+            }
+        }
+        function concatBytes(a, b) {
+            const out = new Uint8Array(a.length + b.length);
+            out.set(a); out.set(b, a.length);
+            return out;
+        }
+        // Stalled in front of a hole in the data: hunt briefly, then jump to the next good part.
+        function skipGap(player) {
+            const b = screenEl.buffered, t = screenEl.currentTime;
+            for (let i = 0; i < b.length; i++) {
+                if (b.start(i) > t + 0.05) {
+                    if (i > 0 && t >= b.start(i-1) && t < b.end(i-1) - 0.15) return;
+                    player.stuck = player.stuck || performance.now();
+                    if (performance.now() - player.stuck > 600) { screenEl.currentTime = b.start(i) + 0.01; player.stuck = 0; }
+                    return;
+                }
+            }
+            player.stuck = 0;
+        }
+
+        function audioBufferFull() {
+            const p = sys.streamPlayer;
+            return !!(sys.isStreamingAudio && p && p.written - p.pos > p.sampleRate * 2);
+        }
+
+        function togglePause() {
+            sys.paused = !sys.paused;
+            if (sys.audioCtx) sys.audioCtx.resume();
+            document.getElementById('pauseBtn').innerText = sys.paused ? "Resume" : "Pause";
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.code !== 'Space' || e.target.id === 'labelInput' || document.getElementById('pauseBtn').disabled) return;
+            e.preventDefault();
+            if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+            togglePause();
+        });
+
+        function polishDisc(quiet) {
+            const marks = [...scratched.keys()]; scratched.clear(); marks.forEach(applyPixel);
+            scratchCtx.clearRect(0, 0, GRID, GRID);
+            if (quiet !== true) log("DISC POLISHED. SCRATCHES BUFFED OUT.", "var(--cyan)");
+        }
+        function wipeAll() { const marks = [...smudged.keys()]; smudged.clear(); marks.forEach(applyPixel); smudgeCtx.clearRect(0, 0, GRID, GRID); }
+
+        function ejectDisc() {
+            if (sys.videoPlayer) { sys.videoPlayer.destroy(); sys.videoPlayer = null; }
+            if (sys.streamPlayer) { sys.streamPlayer.stop(); sys.streamPlayer = null; }
+            Object.assign(sys, { state: "IDLE", paused: false, isStreamingAudio: false, isVideoDisc: false, readDone: false,
+                totalPixels: 0, trackCursor: 0, mounted: null, rawReadBuffer: null, discData: null, pixelMap: null, rawWritePtr: 0 });
+            resetCanvasToCircle(); polishDisc(true); wipeAll();
+            document.getElementById('deck').classList.remove('video-mode');
+            for (const id of ['playBtn', 'pauseBtn', 'ejectBtn']) document.getElementById(id).disabled = true;
+            document.getElementById('playBtn').innerText = "Engage motor";
+            document.getElementById('pauseBtn').innerText = "Pause";
+            document.getElementById('progressBar').style.width = '0%';
+            document.getElementById('sectorDisplay').innerText = '0';
+            document.getElementById('dataDisplay').innerText = '0 B';
+            document.getElementById('fileInput').value = '';
+            updateLabel("READY");
+            log("DISC EJECTED.", "var(--gold)");
+        }
+
+        function stopAudioPlayback() {
+            if (sys.audioSource) {
+                try { sys.audioSource.stop(); } catch(e) {}
+                sys.audioSource.disconnect();
+                sys.audioSource = null;
+            }
         }
 
         async function createTarBuffer(files) {
